@@ -2,7 +2,7 @@ name: Auto-Update BharatNiyukti Portal
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,16 +20,15 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run Multi-Key Original Content Bot
+      - name: Run BharatNiyukti Autonomous Bot
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
         run: python bot.py
 
-      - name: Commit and push generated posts
+      - name: Commit and push safely
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "BharatNiyukti Bot"
           git add data/posts.json sitemap.xml posts/
-          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-publish original SEO posts"
-          git push
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update portal posts" && git pull --rebase origin main && git push)
