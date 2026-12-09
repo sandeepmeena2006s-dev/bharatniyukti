@@ -1,0 +1,148 @@
+
+:root{
+  --navy:#0B2447;
+  --navy-dark:#071933;
+  --navy-mid:#19376D;
+  --saffron:#D97706;
+  --india-green:#15803D;
+  --bg:#F1F5F9;
+  --surface:#FFFFFF;
+  --surface-alt:#F8FAFC;
+  --ink:#0F172A;
+  --muted:#475569;
+  --border:#CBD5E1;
+  --border-strong:#94A3B8;
+  --link:#1D4ED8;
+  --badge-new:#DC2626;
+  --font-size:15px;
+}
+body.high-contrast{
+  --bg:#000000;
+  --surface:#0A0A0A;
+  --surface-alt:#141414;
+  --ink:#FFFF00;
+  --muted:#E2E8F0;
+  --border:#FFFF00;
+  --border-strong:#FFFF00;
+  --link:#38BDF8;
+}
+*{box-sizing:border-box}
+html{font-size:var(--font-size);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+a{color:var(--link)}
+.container{max-width:1120px;margin:0 auto;padding:0 14px}
+
+/* Top Government Utility Strip (GIGW Standard) */
+.gov-strip{background:var(--navy-dark);color:#E2E8F0;font-size:12px;border-bottom:1px solid rgba(255,255,255,.12)}
+.gov-strip .container{display:flex;justify-content:space-between;align-items:center;padding-top:5px;padding-bottom:5px;gap:8px;flex-wrap:wrap}
+.gov-strip-left{display:flex;align-items:center;gap:8px}
+.tricolor-bar{display:inline-flex;width:18px;height:12px;flex-direction:column;border:1px solid rgba(255,255,255,.35);overflow:hidden}
+.tricolor-bar i:nth-child(1){background:#FF9933;flex:1}
+.tricolor-bar i:nth-child(2){background:#FFFFFF;flex:1}
+.tricolor-bar i:nth-child(3){background:#138808;flex:1}
+.gov-tools{display:flex;align-items:center;gap:6px}
+.a11y-btn{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);padding:2px 7px;border-radius:3px;font-size:11.5px;font-weight:700;cursor:pointer}
+.a11y-btn:hover{background:rgba(255,255,255,.22)}
+
+/* Institutional Header */
+.site-header{background:var(--surface);border-bottom:3px solid var(--saffron)}
+.header-inner{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:14px;flex-wrap:wrap}
+.emblem-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.emblem-box{width:52px;height:52px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none;border:2px solid var(--saffron)}
+.site-title-hi{font-size:13px;font-weight:700;color:var(--saffron);letter-spacing:.02em}
+.site-title-en{font-size:23px;font-weight:800;color:var(--navy);line-height:1.15;letter-spacing:-.01em}
+body.high-contrast .site-title-en{color:#FFFF00}
+.site-subtitle{font-size:12px;color:var(--muted);font-weight:600}
+.header-badges{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.status-pill{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:#10B981}
+
+/* Primary Navigation Bar */
+.main-nav{background:var(--navy);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.nav-list{display:flex;overflow-x:auto;list-style:none;margin:0;padding:0}
+.nav-list button,.nav-list a{background:none;border:0;color:#F8FAFC;padding:11px 16px;font-size:13.5px;font-weight:700;white-space:nowrap;cursor:pointer;text-decoration:none;border-right:1px solid rgba(255,255,255,.1);display:inline-block}
+.nav-list button:hover,.nav-list a:hover,.nav-list button.active{background:var(--saffron);color:#fff}
+
+/* Breaking News Ticker */
+.ticker-wrap{background:#FFFBEB;border-bottom:1px solid #FDE68A;padding:7px 0}
+body.high-contrast .ticker-wrap{background:#111;border-color:#FFFF00}
+.ticker-inner{display:flex;align-items:center;gap:10px;overflow:hidden}
+.ticker-label{background:var(--badge-new);color:#fff;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:4px;white-space:nowrap;letter-spacing:.03em}
+.ticker-track{overflow:hidden;white-space:nowrap;flex:1;font-size:13px;font-weight:600}
+.ticker-move{display:inline-block;padding-left:100%;animation:marquee 32s linear infinite}
+.ticker-move:hover{animation-play-state:paused}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+
+/* Quick Action Boxes (Sarkari Result Style Top Grid) */
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.q-box{border-radius:8px;padding:12px 14px;color:#fff;text-decoration:none;font-weight:800;font-size:14px;display:flex;flex-direction:column;justify-content:space-between;min-height:68px;box-shadow:0 2px 6px rgba(0,0,0,.08);border:1px solid rgba(255,255,255,.15);cursor:pointer;text-align:left}
+.q-box small{font-size:11.5px;font-weight:600;opacity:.9}
+.q1{background:#1E3A8A}
+.q2{background:#B45309}
+.q3{background:#065F46}
+.q4{background:#7C2D12}
+
+/* Search & Filter Bar */
+.filter-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:16px}
+.filter-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px}
+.filter-panel input,.filter-panel select{width:100%;padding:9px 11px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface);color:var(--ink);font-size:13.5px}
+.btn-primary{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:9px 16px;font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-primary:hover{background:var(--navy-mid)}
+.btn-saffron{background:var(--saffron);color:#fff;border:0;border-radius:6px;padding:9px 16px;font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+
+/* Portal Columns & Notice Boards */
+.columns-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.board-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.board-head{background:var(--navy);color:#fff;padding:10px 14px;font-weight:800;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--saffron)}
+.board-head.green{background:#064E3B}
+.board-head.amber{background:#78350F}
+.board-list{list-style:none;margin:0;padding:0;flex:1}
+.board-list li{padding:10px 13px;border-bottom:1px solid var(--border);font-size:13.5px}
+.board-list li:last-child{border-bottom:0}
+.board-list li a{text-decoration:none;font-weight:700;color:var(--link);display:block;line-height:1.35}
+.board-list li a:hover{text-decoration:underline}
+.post-meta-line{font-size:11.5px;color:var(--muted);margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag-new{background:var(--badge-new);color:#fff;font-size:10px;font-weight:800;padding:1px 5px;border-radius:3px;text-transform:uppercase}
+.tag-state{background:#E2E8F0;color:#1E293B;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:3px}
+.board-foot{background:var(--surface-alt);padding:8px 13px;text-align:right;border-top:1px solid var(--border)}
+.board-foot button{background:none;border:0;color:var(--navy);font-weight:800;font-size:12.5px;cursor:pointer}
+
+/* Detailed Notification / Post View (Sarkari Table Layout) */
+.doc-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:18px;margin:16px 0}
+.doc-header{border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:14px}
+.doc-dept{font-size:13px;font-weight:800;color:var(--saffron);text-transform:uppercase}
+.doc-title{font-size:21px;font-weight:800;color:var(--navy);margin:4px 0}
+body.high-contrast .doc-title{color:#FFFF00}
+.info-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+.info-table th,.info-table td{border:1px solid var(--border-strong);padding:9px 11px;text-align:left;vertical-align:top}
+.info-table th{background:var(--navy);color:#fff;font-weight:700}
+.info-table tr:nth-child(even) td{background:var(--surface-alt)}
+.two-col-table{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.box-panel{border:1px solid var(--border-strong);border-radius:6px;overflow:hidden}
+.box-panel h3{margin:0;background:var(--navy);color:#fff;padding:8px 12px;font-size:14px}
+.box-panel.green h3{background:#065F46}
+.box-panel ul{margin:0;padding:10px 14px 10px 26px;font-size:13.5px}
+.box-panel li{margin-bottom:6px}
+
+/* Built-in Utility Tools (Photo Resizer + Age Checker) */
+.tool-section{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--navy);border-radius:8px;padding:16px;margin:16px 0}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.preview-box{border:1px dashed var(--border-strong);border-radius:6px;padding:10px;text-align:center;background:var(--surface-alt);margin-top:8px}
+.preview-box img{max-height:150px;border:1px solid #94A3B8}
+
+/* Institutional Footer */
+.site-footer{background:var(--navy-dark);color:#CBD5E1;margin-top:28px;border-top:4px solid var(--saffron);font-size:13px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px;padding:24px 0}
+.footer-grid h4{color:#fff;margin:0 0 8px;font-size:14.5px}
+.footer-links{list-style:none;padding:0;margin:0}
+.footer-links li{margin-bottom:6px}
+.footer-links a{color:#CBD5E1;text-decoration:none}
+.footer-links a:hover{color:#fff;text-decoration:underline}
+.disclaimer-bar{background:#040E1E;padding:12px 0;font-size:12px;color:#94A3B8;border-top:1px solid rgba(255,255,255,.1)}
+
+@media(max-width:860px){
+  .columns-grid{grid-template-columns:1fr}
+  .quick-grid{grid-template-columns:1fr 1fr}
+  .filter-row{grid-template-columns:1fr}
+  .two-col-table,.tool-grid,.footer-grid{grid-template-columns:1fr}
+}

@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BharatNiyukti.in — भारत नियुक्ति एवं निविदा सूचना पोर्टल | Govt Jobs, Results, Admit Cards &amp; Tenders</title>
+<meta name="description" content="BharatNiyukti.in — Latest Central & Rajasthan Government Jobs, SSC, RPSC, RSSB Results, Admit Cards, Free GeM Tenders, and Official Photo/Signature Resizer (20KB–50KB).">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://bharatniyukti.in/">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- GIGW Standard Top Accessibility & Identity Strip -->
+<div class="gov-strip">
+  <div class="container">
+    <div class="gov-strip-left">
+      <span class="tricolor-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>भारत नियुक्ति एवं निविदा सूचना पोर्टल | BHARAT NIYUKTI KENDRA</span>
+    </div>
+    <div class="gov-tools">
+      <a href="#mainContent" style="color:#E2E8F0;text-decoration:none;margin-right:6px">Skip to Main Content</a>
+      <button class="a11y-btn" onclick="setFont(-1)" aria-label="Decrease font size">A-</button>
+      <button class="a11y-btn" onclick="setFont(0)" aria-label="Default font size">A</button>
+      <button class="a11y-btn" onclick="setFont(1)" aria-label="Increase font size">A+</button>
+      <button class="a11y-btn" onclick="document.body.classList.toggle('high-contrast')">High Contrast</button>
+    </div>
+  </div>
+</div>
+
+<!-- Institutional Header -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="emblem-brand" href="index.html" onclick="showHome();return false;">
+      <div class="emblem-box" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.6 5.6l4.2 4.2M14.2 14.2l4.2 4.2M18.4 5.6l-4.2 4.2M9.8 14.2l-4.2 4.2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="site-title-hi">राष्ट्रीय भर्ती, परिणाम एवं निविदा सूचना सेवा</div>
+        <div class="site-title-en">BharatNiyukti<span style="color:var(--saffron)">.in</span></div>
+        <div class="site-subtitle">Central &amp; State Recruitment, Results, Admit Cards &amp; Public Tenders Portal</div>
+      </div>
+    </a>
+    <div class="header-badges">
+      <div class="status-pill"><span class="pulse-dot"></span> Auto-Sync: <span id="lastUpdated">Live</span></div>
+      <a class="btn-primary" href="#toolsSection">Photo / Sign Tool (20KB)</a>
+    </div>
+  </div>
+</header>
+
+<!-- Primary Navigation -->
+<nav class="main-nav" aria-label="Primary Navigation">
+  <div class="container">
+    <ul class="nav-list" id="navTabs">
+      <li><button class="active" data-cat="all" onclick="filterCat('all',this)">Home (सभी सूचनाएं)</button></li>
+      <li><button data-cat="jobs" onclick="filterCat('jobs',this)">Latest Govt Jobs</button></li>
+      <li><button data-cat="results" onclick="filterCat('results',this)">Results &amp; Cut-Off</button></li>
+      <li><button data-cat="admit" onclick="filterCat('admit',this)">Admit Cards</button></li>
+      <li><button data-cat="tenders" onclick="filterCat('tenders',this)">Govt / GeM Tenders</button></li>
+      <li><button data-cat="private" onclick="filterCat('private',this)">Apprentice &amp; NCS Jobs</button></li>
+      <li><a href="#toolsSection">Form Tools</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Live Notice Ticker -->
+<div class="ticker-wrap">
+  <div class="container ticker-inner">
+    <span class="ticker-label">LATEST ALERTS</span>
+    <div class="ticker-track">
+      <div class="ticker-move" id="tickerText">Loading latest official notifications from SSC, RPSC, RSSB, Railway &amp; GeM...</div>
+    </div>
+  </div>
+</div>
+
+<main class="container" id="mainContent">
+
+  <!-- Detailed Post View Container (Shown when user clicks any notification) -->
+  <div id="postDetailView" style="display:none"></div>
+
+  <!-- Home Portal View -->
+  <div id="homePortalView">
+    <!-- Quick Highlight Boxes -->
+    <div class="quick-grid">
+      <button class="q-box q1" onclick="filterCat('jobs')">
+        <span>SSC CGL &amp; RPSC RAS 2026</span>
+        <small>Apply Online &amp; Vacancy Details →</small>
+      </button>
+      <button class="q-box q2" onclick="filterCat('results')">
+        <span>Rajasthan CET &amp; Board Results</span>
+        <small>Score Card &amp; Direct Link →</small>
+      </button>
+      <button class="q-box q3" onclick="filterCat('tenders')">
+        <span>GeM &amp; eProc Tenders (Free)</span>
+        <small>MSME / Manpower / Civil Bids →</small>
+      </button>
+      <a class="q-box q4" href="#toolsSection">
+        <span>20KB–50KB Photo &amp; Sign Maker</span>
+        <small>With Name &amp; Date Stamp →</small>
+      </a>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <section class="filter-panel" aria-label="Search Notifications">
+      <div class="filter-row">
+        <input type="text" id="searchInput" placeholder="Search Exam, Dept, Advt No., Post or Tender (e.g. SSC, RAS, CET, GeM)..." oninput="renderPortal()">
+        <select id="stateFilter" onchange="renderPortal()">
+          <option value="all">All States / Central</option>
+          <option value="Rajasthan">Rajasthan State</option>
+          <option value="All India">All India / Central</option>
+        </select>
+        <select id="qualFilter" onchange="renderPortal()">
+          <option value="all">All Qualifications</option>
+          <option value="10th">10th / ITI</option>
+          <option value="12th">12th / Senior Secondary</option>
+          <option value="Graduate">Graduate / Degree</option>
+          <option value="MSME">MSME / Tender Agency</option>
+        </select>
+        <button class="btn-primary" onclick="resetFilters()">Reset</button>
+      </div>
+    </section>
+
+    <!-- 3-Column Official Notice Boards -->
+    <div class="columns-grid" id="threeColumns">
+      <section class="board-card">
+        <div class="board-head"><span>Latest Recruitment (भर्ती सूचना)</span><span id="cntJobs">0</span></div>
+        <ul class="board-list" id="listJobs"></ul>
+        <div class="board-foot"><button onclick="filterCat('jobs')">View All Recruitment →</button></div>
+      </section>
+
+      <section class="board-card">
+        <div class="board-head green"><span>Results &amp; Admit Cards (परिणाम)</span><span id="cntResults">0</span></div>
+        <ul class="board-list" id="listResults"></ul>
+        <div class="board-foot"><button onclick="filterCat('results')">View All Results &amp; Admit Cards →</button></div>
+      </section>
+
+      <section class="board-card">
+        <div class="board-head amber"><span>Govt Tenders &amp; Apprentice (निविदा)</span><span id="cntTenders">0</span></div>
+        <ul class="board-list" id="listTenders"></ul>
+        <div class="board-foot"><button onclick="filterCat('tenders')">View All Tenders &amp; Jobs →</button></div>
+      </section>
+    </div>
+
+    <!-- Filtered Full List (Shown when specific tab/search is active) -->
+    <section class="doc-card" id="filteredSection" style="display:none">
+      <div class="doc-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h2 style="margin:0;color:var(--navy)" id="filteredTitle">Filtered Notifications</h2>
+        <button class="btn-primary" onclick="resetFilters()">← Back to All Boards</button>
+      </div>
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Advt / Notice No.</th>
+            <th>Post / Tender Title &amp; Department</th>
+            <th>Posts / Value</th>
+            <th>Last Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="filteredTableBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <!-- Built-in Official Form Utility Tools (Photo/Signature Resizer + Age Eligibility Calculator) -->
+  <section class="tool-section" id="toolsSection">
+    <div class="doc-header">
+      <div class="doc-dept">Official Application Form Utilities (100% Browser-Based — No Data Uploaded)</div>
+      <h2 class="doc-title" style="font-size:19px">Sarkari Form Photo/Signature Resizer (20KB–50KB) &amp; Age Eligibility Calculator</h2>
+    </div>
+    <div class="tool-grid">
+      <!-- Tool 1: Photo & Signature Resizer with Name & Date -->
+      <div class="box-panel">
+        <h3>1. Photo &amp; Signature KB Resizer + Name/Date Stamp</h3>
+        <div style="padding:12px">
+          <div style="margin-bottom:8px">
+            <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:4px">Select Preset Size:</label>
+            <select id="presetSize" style="width:100%;padding:8px;border:1px solid var(--border-strong);border-radius:5px">
+              <option value="photo">Passport Photo (20KB – 50KB | 350x450 px)</option>
+              <option value="sign">Signature (10KB – 20KB | 400x150 px)</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+            <input type="text" id="stampName" placeholder="Candidate Name (Optional)" style="padding:7px;border:1px solid var(--border-strong);border-radius:5px">
+            <input type="date" id="stampDate" style="padding:7px;border:1px solid var(--border-strong);border-radius:5px">
+          </div>
+          <input type="file" id="imgUpload" accept="image/*" onchange="processFormImage()" style="margin-bottom:8px;font-size:13px">
+          <div class="preview-box" id="imgPreviewBox">
+            <span style="font-size:12.5px;color:var(--muted)">Upload JPG/PNG photo or signature to auto-compress to exact exam KB limits.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool 2: Age & Relaxation Eligibility Checker -->
+      <div class="box-panel green">
+        <h3>2. Official Age Limit &amp; Category Relaxation Checker</h3>
+        <div style="padding:12px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+            <div>
+              <label style="font-size:12px;font-weight:700">Date of Birth:</label>
+              <input type="date" id="dobInput" value="2004-06-15" style="width:100%;padding:7px;border:1px solid var(--border-strong);border-radius:5px">
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:700">Age Cut-off Date:</label>
+              <input type="date" id="cutoffInput" value="2027-01-01" style="width:100%;padding:7px;border:1px solid var(--border-strong);border-radius:5px">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+            <div>
+              <label style="font-size:12px;font-weight:700">Category:</label>
+              <select id="catRelax" style="width:100%;padding:7px;border:1px solid var(--border-strong);border-radius:5px">
+                <option value="0">General / UR (0 Yrs)</option>
+                <option value="0">EWS (0 Yrs Central / 5 Yrs Raj)</option>
+                <option value="3">OBC Non-Creamy (+3 Years)</option>
+                <option value="5">SC / ST (+5 Years)</option>
+                <option value="10">PwBD / Divyang (+10 Years)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:700">Post Max Age Limit:</label>
+              <select id="maxAgeLimit" style="width:100%;padding:7px;border:1px solid var(--border-strong);border-radius:5px">
+                <option value="27">27 Years (SSC CHSL / CGL Group-C)</option>
+                <option value="30">30 Years (SSC CGL Inspector / ASO)</option>
+                <option value="33">33 Years (Railway NTPC Graduate)</option>
+                <option value="40">40 Years (RPSC / RSSB Rajasthan)</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary" style="width:100%" onclick="checkAgeEligibility()">Calculate Exact Age &amp; Eligibility</button>
+          <div id="ageResultBox" style="margin-top:10px;padding:9px;background:var(--surface-alt);border:1px solid var(--border);border-radius:5px;font-size:13px">
+            Select Date of Birth and click Calculate to verify age eligibility.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Institutional Footer -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h4>BharatNiyukti.in — भारत नियुक्ति एवं निविदा सूचना पोर्टल</h4>
+      <p style="margin:0;line-height:1.6">Central &amp; Rajasthan Government Recruitment Notifications, Exam Results, Admit Cards, GeM/eProc Public Tenders, and Applicant Utility Tools updated automatically from official public notices.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="index.html" onclick="filterCat('jobs');return false;">Latest Govt Jobs 2026</a></li>
+        <li><a href="index.html" onclick="filterCat('results');return false;">Exam Results &amp; Cut-Off</a></li>
+        <li><a href="index.html" onclick="filterCat('tenders');return false;">GeM &amp; Rajasthan Tenders</a></li>
+        <li><a href="#toolsSection">Photo &amp; Signature Resizer</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Portal Policies</h4>
+      <ul class="footer-links">
+        <li><a href="about.html">About BharatNiyukti.in</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Disclaimer</a></li>
+        <li><a href="contact.html">Contact &amp; Grievance</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="disclaimer-bar">
+    <div class="container">
+      <strong>Official Transparency Notice:</strong> BharatNiyukti.in is an independent public information aggregator designed for applicants and bidders. We are not affiliated with any Government Ministry, SSC, RPSC, RSSB, or GeM. Always verify final dates and instructions on the respective official portal linked inside each notification.
+    </div>
+  </div>
+</footer>
+
+<script>
+let ALL_POSTS = [];
+let CURRENT_CAT = "all";
+let FONT_OFFSET = 0;
+
+function setFont(delta) {
+  FONT_OFFSET = delta === 0 ? 0 : Math.max(-2, Math.min(3, FONT_OFFSET + delta));
+  document.documentElement.style.setProperty("--font-size", (15 + FONT_OFFSET) + "px");
+}
+
+function esc(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+async function loadData() {
+  try {
+    const res = await fetch("data/posts.json?t=" + Date.now());
+    const json = await res.json();
+    ALL_POSTS = json.posts || [];
+    document.getElementById("lastUpdated").textContent = json.updated_at || "Live";
+    const tickerLinks = ALL_POSTS.slice(0, 6).map(p =>
+      `<a href="#post=${esc(p.id)}" onclick="openPost('${esc(p.id)}');return false;" style="color:#92400E;text-decoration:none;margin-right:28px">● ${esc(p.title)} (Last Date: ${esc(p.last_date)})</a>`
+    ).join("");
+    document.getElementById("tickerText").innerHTML = tickerLinks;
+    renderPortal();
+    if (location.hash.startsWith("#post=")) {
+      const pid = location.hash.replace("#post=", "");
+      openPost(pid);
+    }
+  } catch (e) {
+    document.getElementById("tickerText").textContent = "Official recruitment and tender updates loaded.";
+  }
+}
+
+function filterCat(cat, btn) {
+  CURRENT_CAT = cat;
+  showHome();
+  document.querySelectorAll("#navTabs button").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+  renderPortal();
+}
+
+function resetFilters() {
+  CURRENT_CAT = "all";
+  document.getElementById("searchInput").value = "";
+  document.getElementById("stateFilter").value = "all";
+  document.getElementById("qualFilter").value = "all";
+  document.querySelectorAll("#navTabs button").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
+  showHome();
+  renderPortal();
+}
+
+function showHome() {
+  document.getElementById("postDetailView").style.display = "none";
+  document.getElementById("homePortalView").style.display = "block";
+}
+
+function renderListItem(p) {
+  return `<li>
+    <a href="#post=${esc(p.id)}" onclick="openPost('${esc(p.id)}');return false;">${esc(p.title)}</a>
+    <div class="post-meta-line">
+      ${p.is_new ? '<span class="tag-new">New</span>' : ''}
+      <span class="tag-state">${esc(p.state)}</span>
+      <span>${esc(p.total_posts)}</span>
+      <span>· Last Date: <b>${esc(p.last_date)}</b></span>
+    </div>
+  </li>`;
+}
+
+function renderPortal() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const st = document.getElementById("stateFilter").value;
+  const ql = document.getElementById("qualFilter").value.toLowerCase();
+
+  const filtered = ALL_POSTS.filter(p => {
+    if (CURRENT_CAT !== "all") {
+      if (CURRENT_CAT === "results" && !(p.category === "results" || p.category === "admit")) return false;
+      else if (CURRENT_CAT !== "results" && p.category !== CURRENT_CAT) return false;
+    }
+    if (st !== "all" && p.state !== st) return false;
+    if (ql !== "all" && !(p.qual || "").toLowerCase().includes(ql)) return false;
+    if (q) {
+      const hay = (p.title + " " + p.dept + " " + p.advt_no + " " + p.state + " " + p.qual).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const jobs = ALL_POSTS.filter(p => p.category === "jobs");
+  const results = ALL_POSTS.filter(p => p.category === "results" || p.category === "admit");
+  const tenders = ALL_POSTS.filter(p => p.category === "tenders" || p.category === "private");
+
+  document.getElementById("cntJobs").textContent = jobs.length;
+  document.getElementById("cntResults").textContent = results.length;
+  document.getElementById("cntTenders").textContent = tenders.length;
+
+  document.getElementById("listJobs").innerHTML = jobs.slice(0, 6).map(renderListItem).join("") || "<li>No active recruitment notices.</li>";
+  document.getElementById("listResults").innerHTML = results.slice(0, 6).map(renderListItem).join("") || "<li>No recent results.</li>";
+  document.getElementById("listTenders").innerHTML = tenders.slice(0, 6).map(renderListItem).join("") || "<li>No active tenders.</li>";
+
+  const isFiltered = CURRENT_CAT !== "all" || q !== "" || st !== "all" || ql !== "all";
+  document.getElementById("threeColumns").style.display = isFiltered ? "none" : "grid";
+  document.getElementById("filteredSection").style.display = isFiltered ? "block" : "none";
+
+  if (isFiltered) {
+    document.getElementById("filteredTitle").textContent = `Showing ${filtered.length} Matching Notification(s)`;
+    document.getElementById("filteredTableBody").innerHTML = filtered.map(p => `
+      <tr>
+        <td><b>${esc(p.advt_no)}</b><br><span class="tag-state">${esc(p.state)}</span></td>
+        <td><a href="#post=${esc(p.id)}" onclick="openPost('${esc(p.id)}');return false;" style="font-weight:700">${esc(p.title)}</a><br><small style="color:var(--muted)">${esc(p.dept)}</small></td>
+        <td><b>${esc(p.total_posts)}</b></td>
+        <td><b>${esc(p.last_date)}</b></td>
+        <td><button class="btn-primary" onclick="openPost('${esc(p.id)}')">View Full Details</button></td>
+      </tr>
+    `).join("") || '<tr><td colspan="5">No matching notifications found.</td></tr>';
+  }
+}
+
+function openPost(id) {
+  const p = ALL_POSTS.find(x => x.id === id);
+  if (!p) return;
+  try { history.replaceState(null, "", "#post=" + id); } catch (e) {}
+  document.getElementById("homePortalView").style.display = "none";
+  const box = document.getElementById("postDetailView");
+  box.style.display = "block";
+
+  const vacRows = (p.vacancies || []).map(v => `
+    <tr>
+      <td><b>${esc(v.post)}</b></td>
+      <td><b>${esc(v.posts)}</b></td>
+      <td>${esc(v.eligibility)}</td>
+    </tr>
+  `).join("");
+
+  box.innerHTML = `
+    <div class="doc-card">
+      <div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <button class="btn-primary" onclick="showHome()">← Back to Notice Board</button>
+        <span class="tag-state">Advt / Bid No.: ${esc(p.advt_no)}</span>
+      </div>
+      <div class="doc-header">
+        <div class="doc-dept">${esc(p.dept)} · ${esc(p.state)}</div>
+        <h1 class="doc-title">${esc(p.title)}</h1>
+        <div style="font-size:13px;color:var(--muted)">Published Date: <b>${esc(p.post_date)}</b> | Last Date: <b style="color:var(--badge-new)">${esc(p.last_date)}</b></div>
+      </div>
+
+      <div class="two-col-table">
+        <div class="box-panel">
+          <h3>Important Dates (महत्वपूर्ण तिथियां)</h3>
+          <ul>
+            <li><b>Notification / Post Date:</b> ${esc(p.post_date)}</li>
+            <li><b>Last Date to Apply / Bid:</b> <span style="color:var(--badge-new);font-weight:800">${esc(p.last_date)}</span></li>
+            <li><b>Age Reckoning Cut-off Date:</b> ${esc(p.age_as_on)}</li>
+          </ul>
+        </div>
+        <div class="box-panel green">
+          <h3>Application Fee / EMD Details</h3>
+          <ul>
+            <li>${esc(p.fee)}</li>
+            <li><b>Document / Photo Requirement:</b> ${esc(p.photo_spec)}</li>
+          </ul>
+        </div>
+      </div>
+
+      <table class="info-table">
+        <thead>
+          <tr><th colspan="2">Age Limit &amp; Qualification Criteria (आयु सीमा एवं योग्यता)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="width:32%"><b>Total Posts / Contract Value</b></td><td><b>${esc(p.total_posts)}</b></td></tr>
+          <tr><td><b>Age Limit Criteria</b></td><td>${esc(p.age_note)}</td></tr>
+          <tr><td><b>Educational / Technical Qualification</b></td><td>${esc(p.qualification_detail)}</td></tr>
+          <tr><td><b>Selection / Evaluation Process</b></td><td>${esc(p.selection)}</td></tr>
+        </tbody>
+      </table>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Post / Work Name</th>
+            <th>Vacancies / Scope</th>
+            <th>Eligibility / Compliance</th>
+          </tr>
+        </thead>
+        <tbody>${vacRows}</tbody>
+      </table>
+
+      <table class="info-table">
+        <thead>
+          <tr><th colspan="2">Important Official Links (आधिकारिक लिंक)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Apply Online / Submit Bid</b></td>
+            <td><a class="btn-saffron" href="${esc(p.apply_url)}" target="_blank" rel="noopener noreferrer">Click Here to Apply Online ↗</a></td>
+          </tr>
+          <tr>
+            <td><b>Download Official Notification PDF</b></td>
+            <td><a class="btn-primary" href="${esc(p.pdf_url)}" target="_blank" rel="noopener noreferrer">Download Official PDF ↗</a></td>
+          </tr>
+          <tr>
+            <td><b>Official Department Website</b></td>
+            <td><a href="${esc(p.official_url)}" target="_blank" rel="noopener noreferrer">${esc(p.official_url)} ↗</a></td>
+          </tr>
+          <tr>
+            <td><b>Prepare 20KB–50KB Photo &amp; Signature</b></td>
+            <td><a href="#toolsSection" style="font-weight:700">Use Free Photo/Sign Resizer Below ↓</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+  window.scrollTo(0, 0);
+}
+
+/* Tool 1: Client-Side Photo & Signature KB Resizer with Optional Name + Date */
+function processFormImage() {
+  const file = document.getElementById("imgUpload").files[0];
+  if (!file) return;
+  const mode = document.getElementById("presetSize").value;
+  const nameTxt = document.getElementById("stampName").value.trim();
+  const dateTxt = document.getElementById("stampDate").value;
+  const targetW = mode === "photo" ? 350 : 400;
+  const targetH = mode === "photo" ? 450 : 150;
+  const maxKB = mode === "photo" ? 48 : 19;
+
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, targetW, targetH);
+
+      const stampH = (mode === "photo" && (nameTxt || dateTxt)) ? 54 : 0;
+      ctx.drawImage(img, 0, 0, targetW, targetH - stampH);
+
+      if (stampH > 0) {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, targetH - stampH, targetW, stampH);
+        ctx.strokeStyle = "#0F172A";
+        ctx.strokeRect(1, targetH - stampH, targetW - 2, stampH - 1);
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "bold 15px Arial";
+        ctx.textAlign = "center";
+        if (nameTxt) ctx.fillText(nameTxt.toUpperCase(), targetW / 2, targetH - 32);
+        if (dateTxt) ctx.fillText("DOP: " + dateTxt.split("-").reverse().join("-"), targetW / 2, targetH - 11);
+      }
+
+      let q = 0.92;
+      let dataUrl = canvas.toDataURL("image/jpeg", q);
+      while ((dataUrl.length * 0.75) / 1024 > maxKB && q > 0.25) {
+        q -= 0.06;
+        dataUrl = canvas.toDataURL("image/jpeg", q);
+      }
+      const finalKB = Math.round((dataUrl.length * 0.75) / 1024);
+      document.getElementById("imgPreviewBox").innerHTML = `
+        <img src="${dataUrl}" alt="Resized output"><br>
+        <div style="margin:6px 0;font-size:12.5px;font-weight:700;color:#065F46">Ready: ${targetW}x${targetH} px · Size: ${finalKB} KB</div>
+        <a class="btn-primary" href="${dataUrl}" download="BharatNiyukti_${mode}_${finalKB}KB.jpg">Download ${mode.toUpperCase()} (${finalKB} KB)</a>
+      `;
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* Tool 2: Age Eligibility Checker */
+function checkAgeEligibility() {
+  const dob = document.getElementById("dobInput").value;
+  const cut = document.getElementById("cutoffInput").value;
+  const relax = Number(document.getElementById("catRelax").value);
+  const maxAge = Number(document.getElementById("maxAgeLimit").value);
+  if (!dob || !cut) return;
+  const d1 = new Date(dob), d2 = new Date(cut);
+  const ageYrs = (d2 - d1) / (365.25 * 86400000);
+  const allowedMax = maxAge + relax;
+  const ok = ageYrs >= 18 && ageYrs <= allowedMax;
+  document.getElementById("ageResultBox").innerHTML = `
+    <div><b>Calculated Age on Cut-off Date:</b> ${ageYrs.toFixed(2)} Years</div>
+    <div><b>Permissible Upper Age (with Relaxation):</b> ${allowedMax} Years</div>
+    <div style="margin-top:4px;font-weight:800;color:${ok ? '#065F46' : '#DC2626'}">
+      Status: ${ok ? 'ELIGIBLE — Aap is bharti ke age criteria mein fit hain.' : 'NOT ELIGIBLE — Age criteria se bahar hai.'}
+    </div>
+  `;
+}
+
+loadData();
+</script>
+</body>
+</html>
