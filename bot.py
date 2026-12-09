@@ -65,19 +65,20 @@ def needs_gen(path):
     if not os.path.exists(path): return True
     try:
         txt = open(path, "r", encoding="utf-8").read()
-        return ("agle hourly update mein" in txt or "Key Highlights & Eligibility Overview" in txt or len(txt) < 3200)
+        return ("agle hourly update mein" in txt or "Key Highlights & Eligibility Overview" in txt or "1. Official Overview</h2><table><tr><th>Authority" in txt or len(txt) < 4200)
     except Exception:
         return True
 
 def call_ai(prompt):
+    browser_ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     for gk in GROQ_KEYS:
         req = urllib.request.Request(
             "https://api.groq.com/openai/v1/chat/completions",
-            data=json.dumps({"model": "llama-3.3-70b-versatile", "messages": [{"role": "user", "content": prompt}], "temperature": 0.6, "max_tokens": 1500}).encode(),
-            headers={"Content-Type": "application/json", "Authorization": f"Bearer {gk}", "User-Agent": "BharatNiyuktiBot/1.0"}
+            data=json.dumps({"model": "llama-3.3-70b-versatile", "messages": [{"role": "user", "content": prompt}], "temperature": 0.6, "max_tokens": 1800}).encode(),
+            headers={"Content-Type": "application/json", "Authorization": f"Bearer {gk}", "User-Agent": browser_ua}
         )
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with urllib.request.urlopen(req, timeout=30) as r:
                 time.sleep(2)
                 return json.loads(r.read().decode())["choices"][0]["message"]["content"]
         except Exception as e:
@@ -87,25 +88,47 @@ def call_ai(prompt):
             req = urllib.request.Request(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={k}",
                 data=json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(),
-                headers={"Content-Type": "application/json"}
+                headers={"Content-Type": "application/json", "User-Agent": browser_ua}
             )
             try:
-                with urllib.request.urlopen(req, timeout=25) as r:
+                with urllib.request.urlopen(req, timeout=30) as r:
                     time.sleep(3)
                     return json.loads(r.read().decode())["candidates"][0]["content"]["parts"][0]["text"]
             except Exception as e:
                 print("Gemini err:", e)
     return None
 
+def detailed_fallback(title, org, cat, state):
+    st, so, sc, ss = html.escape(title), html.escape(org), html.escape(cat), html.escape(state)
+    if "Tender" in cat:
+        return f"""<p><strong>{so}</strong> aur Government e-Marketplace (GeM) / Central Public Procurement Portal (CPPP) par <strong>{st}</strong> ({ss}) ke antargat online bidding aur seller registration ki poori prakriya niche step-by-step samjhayi gayi hai.</p>
+<h2>1. Tender & Procurement Summary Table</h2>
+<table><tr><th>Parameter</th><th>Complete Details</th></tr><tr><td>Procuring Authority</td><td>{so} ({ss})</td></tr><tr><td>Portal Type</td><td>Government e-Marketplace (GeM) / eProcure CPPP</td></tr><tr><td>Eligible Bidders</td><td>OEMs, Authorized Resellers, MSMEs, Startups & Contractors</td></tr><tr><td>EMD & Fee Exemption</td><td>Udyam / MSME & DPIIT Startup registered firms ke liye EMD chhoot lagu</td></tr></table>
+<h2>2. Bidding Ke Liye Zaroori Documents Checklist</h2>
+<ul><li><strong>Entity Registration:</strong> Proprietorship, Partnership Deed, LLP ya Private Limited Company certificate.</li><li><strong>Tax & Financial Proof:</strong> Active GSTIN Certificate, PAN Card, Cancelled Cheque aur CA certified pichhle 3 saal ka ITR / Turnover statement.</li><li><strong>Udyam / MSME Certificate:</strong> Earnest Money Deposit (EMD) aur prior experience relaxation ke liye zaroori.</li><li><strong>Class-3 DSC Token:</strong> CPPP aur state e-tender portals par bid encrypt aur sign karne ke liye anivarya.</li></ul>
+<h2>3. Step-by-Step Online Bid Kaise Submit Karein?</h2>
+<ul><li>Niche diye gaye <strong>Visit Official Portal</strong> button par click karke Seller / Bidder account se login karein.</li><li>Bid Number ya Department naam se tender search karein aur NIT (Notice Inviting Tender) PDF download karke technical specifications milayein.</li><li>Technical bid documents PDF mein upload karein, financial BOQ rate bharein aur OTP / DSC se bid verify karke acknowledgement receipt save karein.</li></ul>"""
+    return f"""<p><strong>{so}</strong> dwara <strong>{st}</strong> ({ss}) se judi mahatvapurna soochna jaari ki gayi hai. Jo abhyarthi is update, eligibility, selection process aur official portal link ki talash kar rahe hain, unke liye poori jaankari niche di gayi hai.</p>
+<h2>1. Key Highlights & Official Overview</h2>
+<table><tr><th>Particulars</th><th>Details</th></tr><tr><td>Conducting Authority</td><td>{so}</td></tr><tr><td>Category & Region</td><td>{sc} — {ss}</td></tr><tr><td>Application / Access Mode</td><td>Online via Official Portal</td></tr><tr><td>Age Relaxation Rules</td><td>OBC: 3 Years | SC/ST: 5 Years | PwBD: As per Govt Norms</td></tr></table>
+<h2>2. Eligibility, Documents & Selection Process</h2>
+<ul><li><strong>Educational Qualification:</strong> Sambandhit pad ya pariksha ke anusaar 10th, 12th, ITI, Diploma ya Graduation degree (pad-wise detail ke liye official notification PDF dekhein).</li><li><strong>Selection Stages:</strong> Written Examination (CBT/OMR), Skill Test / Physical Test (jahan lagu ho), aur Document Verification (DV).</li><li><strong>Required Documents:</strong> Aadhaar Card, Educational Marksheets, Caste/EWS Certificate, Recent Passport Photo aur Signature.</li></ul>
+<h2>3. Step-by-Step Official Portal Process</h2>
+<ul><li>Niche diye gaye <strong>Visit Official Portal</strong> button par click karke adhikarik website kholein.</li><li>Latest Notice / Recruitment / Admit Card / Result section mein jaakar apna registration number aur janm tithi darj karein.</li><li>Sabhi details check karke form submit karein ya admit card / result PDF download karke future reference ke liye print nikal lein.</li></ul>"""
+
 def write_article(title, org, cat, state):
-    prompt = f"""You are senior editor of BharatNiyukti.in. Write a detailed 500-700 word HTML article in clean Hinglish/Hindi for:
+    prompt = f"""You are a senior editor at BharatNiyukti.in. Write a comprehensive, detailed 600-800 word HTML guide in clear Hinglish/Hindi for:
 Title: {title} | Authority: {org} | Category: {cat} | Region: {state}
-Rules: Start directly with intro <p> and <h2> sections (do NOT repeat H1). Include at least one HTML <table> and <ul> bullet lists. Tailor strictly to category (Tender -> GeM/CPPP bidding, EMD, MSME docs; Exam Guide -> syllabus, cut-off trends, strategy; Job -> eligibility, age limit, apply steps). Output ONLY clean HTML tags (<h2>, <h3>, <p>, <ul>, <li>, <table>, <tr>, <th>, <td>, <strong>). Never invent fake exact fees/dates."""
+Rules:
+- Start directly with an engaging intro <p> and <h2> sections (do NOT repeat the H1 title).
+- Include at least one structured HTML <table> and detailed bulleted <ul> lists with practical steps, eligibility/documents, and tips.
+- Tailor strictly to the category (Tender -> GeM/CPPP registration, bidding steps, EMD & MSME documents; Exam Guide -> syllabus, exam pattern, cut-off trends & preparation strategy; Job/Result/Admit Card -> eligibility, selection stages, documents & step-by-step portal process).
+- Output ONLY clean HTML tags (<h2>, <h3>, <p>, <ul>, <li>, <table>, <tr>, <th>, <td>, <strong>). Never invent fake exact fees or dates."""
     res = call_ai(prompt)
-    if res and len(res) > 500:
+    if res and len(res) > 700:
         res = re.sub(r'^```html\s*|\s*```$', '', res.strip(), flags=re.I)
         return re.sub(r'</?(html|head|body|script|style)[^>]*>', '', res, flags=re.I).strip()
-    return f"<p><strong>{html.escape(org)}</strong> dwara jaari <strong>{html.escape(title)}</strong> ({html.escape(state)}) se judi mahatvapurna jaankari aur official portal link niche diya gaya hai.</p><h2>1. Official Overview</h2><table><tr><th>Authority</th><td>{html.escape(org)}</td></tr><tr><th>Category</th><td>{html.escape(cat)} ({html.escape(state)})</td></tr></table><h2>2. Important Instructions</h2><ul><li>Niche diye gaye <strong>Visit Official Portal</strong> button par click karke official notification PDF zaroor check karein.</li></ul>"
+    return detailed_fallback(title, org, cat, state)
 
 def save_page(post, body_html, url):
     st, so, sc, ss = [html.escape(post[k], quote=True) for k in ('title', 'org', 'category', 'state')]
@@ -131,7 +154,7 @@ def add_post(title, org, cat, state, last_date):
     url = get_portal(title, cat)
     obj = {"date": today_str, "created_at": old_dates.get(link, iso_date), "category": cat, "state": state, "title": title, "org": org, "last_date": last_date, "link": link, "official_link": url}
     if needs_gen(link):
-        body = write_article(title, org, cat, state) if ai_calls < 16 else write_article(title, org, cat, state)
+        body = write_article(title, org, cat, state) if ai_calls < 20 else detailed_fallback(title, org, cat, state)
         ai_calls += 1
         save_page(obj, body, url)
     final_posts.append(obj)
