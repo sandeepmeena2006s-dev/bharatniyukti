@@ -21,17 +21,14 @@ API_KEYS = [k for k in API_KEYS if k]
 os.makedirs("posts", exist_ok=True)
 os.makedirs("data", exist_ok=True)
 
-# Live Multi-Category Radar Feeds (Jobs, Rajasthan, Results, Admit Cards, Education/Exams, Tenders)
 FEEDS = [
     ("Latest Govt Jobs", "All India (Central)", "https://www.freejobalert.com/feed/"),
     ("Latest Govt Jobs", "Rajasthan", "https://www.freejobalert.com/rajasthan-government-jobs/feed/"),
     ("Results & Cut-Off", "All India (Central)", "https://www.freejobalert.com/exam-results/feed/"),
     ("Admit Cards", "All India (Central)", "https://www.freejobalert.com/admit-card/feed/"),
-    ("Educational & Exam Guides", "All India (Central)", "https://www.jagranjosh.com/rss/josh/articles.xml"),
-    ("Govt / GeM Tenders", "All India (Central)", "https://eprocure.gov.in/eprocure/app?page=FrontEndLatestActiveTenders&service=page")
+    ("Educational & Exam Guides", "All India (Central)", "https://www.jagranjosh.com/rss/josh/articles.xml")
 ]
 
-# Diverse Rotating Educational, Competitive Exam & Tender Guides (Har ghante sirf 1-2 naye banenge)
 DIVERSE_GUIDES = [
     {"title": "GeM Portal Par Government Tender Kaise Bharein — Complete Registration & Bidding Guide", "cat": "Govt / GeM Tenders", "state": "All India (Central)", "org": "Government e-Marketplace (GeM)"},
     {"title": "SSC CGL 2027 Syllabus, Exam Pattern, Expected Seats & Safe Score Analysis", "cat": "Educational & Exam Guides", "state": "All India (Central)", "org": "Staff Selection Commission (SSC)"},
@@ -65,7 +62,7 @@ def get_official_portal(title, category):
     if 'upsc' in t:
         return "https://upsc.gov.in/"
     if any(k in t for k in ['rrb', 'rrc', 'railway']):
-        return "https://www.rrbcdg.gov.in/"
+        return "https://indianrailways.gov.in/"
     if any(k in t for k in ['ibps', 'sbi', 'bank']):
         return "https://www.ibps.in/"
     if 'scholarship' in t or 'nsp' in t:
@@ -75,6 +72,18 @@ def get_official_portal(title, category):
     if 'apprentice' in t or 'ncs' in t:
         return "https://www.apprenticeshipindia.gov.in/"
     return "https://www.ncs.gov.in/"
+
+def needs_generation(page_path):
+    if not os.path.exists(page_path):
+        return True
+    try:
+        with open(page_path, "r", encoding="utf-8") as f:
+            content = f.read()
+        if "agle hourly update mein" in content or "https://www.rrbcdg.gov.in/" in content or len(content) < 2200:
+            return True
+    except Exception:
+        return True
+    return False
 
 def call_gemini_with_fallback(prompt):
     for idx, key in enumerate(API_KEYS):
@@ -90,10 +99,9 @@ def call_gemini_with_fallback(prompt):
     return None
 
 def generate_smart_article(title, org, category, state):
-    # Category-specific prompt taaki har topic ka article uske hisaab se bane, ek jaisa na lage
     if "Tender" in category:
         focus = """Write a clear, practical guide in Hinglish/Hindi for contractors, MSMEs, and suppliers about this tender/procurement topic.
-        Cover: 1. Tender / Bid Overview, 2. Eligibility & Required Documents (GST, PAN, Turn-over, MSME/Udyam), 3. EMD & Bid Submission Process on GeM/CPPP, 4. Important Compliance Tips."""
+        Cover: 1. Tender / Bid Overview, 2. Eligibility & Required Documents (GST, PAN, Turnover, MSME/Udyam), 3. EMD & Bid Submission Process on GeM/CPPP, 4. Important Compliance Tips."""
     elif "Educational" in category:
         focus = """Write a high-value educational & competitive exam article in clean Hinglish/Hindi for students.
         Cover: 1. Topic / Exam Importance, 2. Detailed Syllabus / Key Concepts / Notes (with bullet points or table), 3. Previous Trends / Expected Safe Score (if exam-related, label projections clearly), 4. Smart Revision & Exam Hall Tips."""
@@ -117,22 +125,29 @@ Category: {category}
 State/Region: {state}
 
 Formatting Rules:
+- Do NOT repeat the main H1 title at the very top; start directly with an engaging intro <p> and <h2> section headings.
 - Output ONLY clean HTML tags (<h2>, <h3>, <p>, <ul>, <li>, <table>, <tr>, <th>, <td>, <strong>). Do NOT include <html>, <head>, or <body> tags.
 - Do NOT invent fake exact fee numbers, fake post counts, or fake dates; write 'Check Official Notification' where exact figures vary.
-- Make every article unique, engaging, and 100% original."""
+- Make every article detailed (400-600 words), useful, and 100% original."""
 
     text = call_gemini_with_fallback(prompt)
     if text:
         return re.sub(r'^```html\s*|\s*```$', '', text.strip())
 
     return f"""
-    <h2>{title} — Complete Overview & Official Details</h2>
-    <p><strong>{org}</strong> ke antargat <strong>{category}</strong> ({state}) se judi mahatvapurna jaankari yahan di gayi hai. Ummeedwar aur aavedak niche diye gaye nirdeshon ko dhyan se padhein aur official portal par jaakar prakriya poori karein.</p>
-    <h3>Key Highlights & Important Instructions</h3>
+    <p><strong>{org}</strong> ke antargat <strong>{category}</strong> ({state}) se judi mahatvapurna jaankari yahan di gayi hai. Sabhi yogy ummeedwar aur aavedak niche diye gaye nirdeshon ko dhyan se padhein aur official portal par jaakar prakriya poori karein.</p>
+    <h2>Key Highlights & Eligibility Overview</h2>
     <ul>
-      <li><strong>Department / Board:</strong> {org}</li>
+      <li><strong>Conducting Authority / Board:</strong> {org}</li>
       <li><strong>Category & Region:</strong> {category} — {state}</li>
-      <li><strong>Verification:</strong> Aavedan ya bid submit karne se pehle official PDF / portal par sabhi niyam zaroor check karein.</li>
+      <li><strong>Age Relaxation & Reservation:</strong> Sarkari niyamon ke anusaar OBC (3 varsh), SC/ST (5 varsh) aur PwBD ummeedwaron ko aayu seema mein chhoot lagu hoti hai.</li>
+      <li><strong>Important Advice:</strong> Aavedan ya bid submit karne se pehle official notification PDF mein pad-wise yogyata aur aakhiri tareekh zaroor check karein.</li>
+    </ul>
+    <h2>Step-by-Step Online Process</h2>
+    <ul>
+      <li>Niche diye gaye <strong>Visit Official Portal</strong> button par click karke board ki adhikarik website kholein.</li>
+      <li>Latest Notification / Recruitment / Tender section mein jaakar sambandhit link chunein.</li>
+      <li>Apni details bharein, zaroori documents upload karein aur confirmation page ka print-out surakshit rakhein.</li>
     </ul>
     """
 
@@ -187,15 +202,42 @@ final_posts = []
 seen = set()
 ai_calls = 0
 
-# 1. Live RSS Feeds (Jobs, Rajasthan, Results, Admit Cards, Education News)
-for cat, state, url in FEEDS:
-    if not url.endswith(".xml") and "/feed" not in url:
+# 1. Diverse Guides First (Tenders, Study Notes, Scholarships, Cut-Offs, Apprentice)
+for dg in DIVERSE_GUIDES:
+    title = dg["title"]
+    if title in seen:
         continue
+    seen.add(title)
+    slug = make_slug(title)
+    page_path = f"posts/{slug}"
+    official_url = get_official_portal(title, dg["cat"])
+    post_obj = {
+        "date": today_str,
+        "category": dg["cat"],
+        "state": dg["state"],
+        "title": title,
+        "org": dg["org"],
+        "last_date": "Complete Guide",
+        "link": page_path,
+        "official_link": official_url
+    }
+    if needs_generation(page_path):
+        if ai_calls < 15:
+            html_body = generate_smart_article(title, dg["org"], dg["cat"], dg["state"])
+            ai_calls += 1
+        else:
+            html_body = f"<p><strong>{dg['org']}</strong> ke is vishay par poori jaankari agle hourly update mein AI dwara publish hogi.</p>"
+        with open(page_path, "w", encoding="utf-8") as pf:
+            pf.write(build_html_page(post_obj, html_body, official_url))
+    final_posts.append(post_obj)
+
+# 2. Live RSS Feeds (Jobs, Rajasthan, Results, Admit Cards, Education News)
+for cat, state, url in FEEDS:
     try:
         req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
         with urllib.request.urlopen(req, timeout=15) as resp:
             root = ET.fromstring(resp.read())
-        for item in root.findall('.//item')[:7]:
+        for item in root.findall('.//item')[:6]:
             title = clean_html(item.findtext('title'))
             if not title or title in seen:
                 continue
@@ -230,49 +272,18 @@ for cat, state, url in FEEDS:
                 "official_link": official_url
             }
 
-            if not os.path.exists(page_path) and ai_calls < 6:
-                html_body = generate_smart_article(title, org, c, st)
-                with open(page_path, "w", encoding="utf-8") as pf:
-                    pf.write(build_html_page(post_obj, html_body, official_url))
-                ai_calls += 1
-            elif not os.path.exists(page_path):
-                html_body = f"<h2>{title}</h2><p><strong>{org}</strong> dwara jaari {c} update ka poora vivaran niche diye gaye official portal par dekhein.</p>"
+            if needs_generation(page_path):
+                if ai_calls < 15:
+                    html_body = generate_smart_article(title, org, c, st)
+                    ai_calls += 1
+                else:
+                    html_body = f"<p><strong>{org}</strong> dwara jaari {c} update ka poora vivaran agle hourly update mein AI dwara publish hoga.</p>"
                 with open(page_path, "w", encoding="utf-8") as pf:
                     pf.write(build_html_page(post_obj, html_body, official_url))
 
             final_posts.append(post_obj)
     except Exception as e:
         print("Feed skip:", e)
-
-# 2. Diverse Guides (Tenders, Study Notes, Scholarships, Exam Calendars & Cut-Offs — max 2 new AI posts/hour)
-for dg in DIVERSE_GUIDES:
-    title = dg["title"]
-    if title in seen:
-        continue
-    seen.add(title)
-    slug = make_slug(title)
-    page_path = f"posts/{slug}"
-    official_url = get_official_portal(title, dg["cat"])
-    post_obj = {
-        "date": today_str,
-        "category": dg["cat"],
-        "state": dg["state"],
-        "title": title,
-        "org": dg["org"],
-        "last_date": "Complete Guide",
-        "link": page_path,
-        "official_link": official_url
-    }
-    if not os.path.exists(page_path) and ai_calls < 8:
-        html_body = generate_smart_article(title, dg["org"], dg["cat"], dg["state"])
-        with open(page_path, "w", encoding="utf-8") as pf:
-            pf.write(build_html_page(post_obj, html_body, official_url))
-        ai_calls += 1
-    elif not os.path.exists(page_path):
-        html_body = f"<h2>{title}</h2><p><strong>{dg['org']}</strong> ke is vishay par poori jaankari agle hourly update mein AI dwara publish hogi.</p>"
-        with open(page_path, "w", encoding="utf-8") as pf:
-            pf.write(build_html_page(post_obj, html_body, official_url))
-    final_posts.append(post_obj)
 
 with open("data/posts.json", "w", encoding="utf-8") as f:
     json.dump({"last_updated": sync_time, "total_posts": len(final_posts), "posts": final_posts}, f, ensure_ascii=False, indent=2)
@@ -285,4 +296,4 @@ sitemap.append('</urlset>')
 with open("sitemap.xml", "w", encoding="utf-8") as f:
     f.write("\n".join(sitemap))
 
-print(f"Published {len(final_posts)} pages ({ai_calls} fresh AI articles generated across all categories).")
+print(f"Published {len(final_posts)} pages ({ai_calls} fresh/upgraded AI articles generated).")
