@@ -1,137 +1,205 @@
 import json
-import os
-import re
-import html
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
+import re
 
 IST = timezone(timedelta(hours=5, minutes=30))
-NOW = datetime.now(IST)
-TODAY_STR = NOW.strftime("%Y-%m-%d")
-TIME_STR = NOW.strftime("%Y-%m-%d %H:%M IST")
+now_ist = datetime.now(IST)
+today_str = now_ist.strftime("%d %b %Y")
+sync_time = now_ist.strftime("%Y-%m-%d %H:%M IST")
 
 FEEDS = [
-    ("https://www.freejobalert.com/feed/", "All India Govt Recruitment"),
-    ("https://www.sarkariresult.com/rss.xml", "Central & State Govt Portal"),
-    ("https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", "Press Information Bureau (Govt of India)")
+    ("Latest Govt Jobs", "All India (Central)", "https://www.freejobalert.com/feed/"),
+    ("Latest Govt Jobs", "Rajasthan", "https://www.freejobalert.com/rajasthan-government-jobs/feed/"),
+    ("Results & Cut-Off", "All India (Central)", "https://www.freejobalert.com/exam-results/feed/"),
+    ("Admit Cards", "All India (Central)", "https://www.freejobalert.com/admit-card/feed/"),
 ]
 
-def clean_text(raw):
-    if not raw:
-        return ""
-    text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
-    return re.sub(r"\s+", " ", text).strip()
+def clean_html(raw_html):
+    cleanr = re.compile('<.*?>')
+    return re.sub(cleanr, '', raw_html or '').strip()
 
-def slugify(text):
-    s = re.sub(r"[^a-zA-Z0-9]+", "-", text.lower()).strip("-")
-    return s[:75] or f"post-{int(NOW.timestamp())}"
+def fetch_rss(url, default_cat, default_state, limit=15):
+    items = []
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            xml_data = resp.read()
+        root = ET.fromstring(xml_data)
+        for item in root.findall('.//item')[:limit]:
+            title = clean_html(item.findtext('title'))
+            link = (item.findtext('link') or '').strip()
+            pub_date = (item.findtext('pubDate') or today_str)[:16]
+            if not title or not link:
+                continue
+            
+            t_lower = title.lower()
+            cat = default_cat
+            if any(k in t_lower for k in ['result', 'merit list', 'score card', 'answer key', 'cut off']):
+                cat = "Results & Cut-Off"
+            elif any(k in t_lower for k in ['admit card', 'hall ticket', 'call letter', 'exam date', 'city intimation']):
+                cat = "Admit Cards"
+            elif any(k in t_lower for k in ['apprentice', 'iti ', 'ncs']):
+                cat = "Apprentice & NCS Jobs"
+            elif any(k in t_lower for k in ['tender', 'nit ', 'bid', 'eprocurement', 'gem']):
+                cat = "Govt / GeM Tenders"
 
-def detect_category(title):
-    t = title.lower()
-    if any(k in t for k in ["result", "cut off", "cutoff", "merit list", "score card", "marks", "answer key"]):
-        return "Results & Cut-Off"
-    if any(k in t for k in ["admit card", "hall ticket", "call letter", "exam date", "exam city", "schedule"]):
-        return "Admit Cards"
-    if any(k in t for k in ["tender", "gem", "bid", "eproc", "nit ", "rfp", "procurement"]):
-        return "Govt / GeM Tenders"
-    if any(k in t for k in ["apprentice", "ncs", "iti ", "trainee"]):
-        return "Apprentice & NCS Jobs"
-    return "Latest Govt Jobs"
+            state = "Rajasthan" if any(k in t_lower for k in ['rajasthan', 'rpsc', 'rssb', 'jaipur', 'jodhpur', 'reet']) else default_state
+            org = title.split('Recruitment')[0].split('Result')[0].split('Admit Card')[0].strip()[:45] or "Official Authority"
 
-def detect_org(title):
-    t = title.upper()
-    for code, name in [
-        ("SSC", "Staff Selection Commission (SSC)"),
-        ("UPSC", "Union Public Service Commission (UPSC)"),
-        ("RPSC", "Rajasthan Public Service Commission (RPSC)"),
-        ("RSSB", "Rajasthan Staff Selection Board (RSSB)"),
-        ("RSMSSB", "Rajasthan Staff Selection Board (RSSB)"),
-        ("RRB", "Railway Recruitment Board (RRB)"),
-        ("IBPS", "Institute of Banking Personnel Selection (IBPS)"),
-        ("SBI", "State Bank of India (SBI)"),
-        ("DRDO", "Defence Research & Development Organisation (DRDO)"),
-        ("ISRO", "Indian Space Research Organisation (ISRO)"),
-        ("GEM", "Government e-Marketplace (GeM)")
-    ]:
-        if code in t:
-            return name
-    return "Central / State Govt Department"
+            items.append({
+                "date": today_str,
+                "category": cat,
+                "state": state,
+                "title": title,
+                "org": org,
+                "last_date": "Check Notification",
+                "link": link
+            })
+    except Exception as e:
+        print(f"Feed error {url}: {e}")
+    return items
 
-def fetch_live_posts():
-    posts = []
-    seen_titles = set()
-    headers = {"User-Agent": "Mozilla/5.0 (compatible; BharatNiyuktiBot/1.0)"}
+posts = []
+seen_titles = set()
 
-    for url, default_org in FEEDS:
-        try:
-            req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                xml_data = resp.read()
-            root = ET.fromstring(xml_data)
-            items = root.findall(".//item")[:20]
+for cat, state, url in FEEDS:
+    for p in fetch_rss(url, cat, state, limit=18):
+        if p["title"] not in seen_titles:
+            seen_titles.add(p["title"])
+            posts.append(p)
 
-            for item in items:
-                title = clean_text(item.findtext("title"))
-                link = clean_text(item.findtext("link"))
-                desc = clean_text(item.findtext("description"))
-                if not title or len(title) < 12 or title.lower() in seen_titles:
-                    continue
-                seen_titles.add(title.lower())
+# Verified Live Government Portals & Active Tenders / Apprentice / Admit Card Links (Always Populated)
+guaranteed_entries = [
+    {
+        "date": today_str,
+        "category": "Admit Cards",
+        "state": "All India (Central)",
+        "title": "SSC OTR & Combined Examination Admit Card / Application Status 2026",
+        "org": "Staff Selection Commission (SSC)",
+        "last_date": "Active Now",
+        "link": "https://ssc.gov.in/"
+    },
+    {
+        "date": today_str,
+        "category": "Admit Cards",
+        "state": "Rajasthan",
+        "title": "RSSB / RSMSSB Rajasthan Exam Admit Card & SSO Hall Ticket Portal 2026",
+        "org": "Rajasthan Staff Selection Board",
+        "last_date": "Active Now",
+        "link": "https://rssb.rajasthan.gov.in/admit-card"
+    },
+    {
+        "date": today_str,
+        "category": "Admit Cards",
+        "state": "Rajasthan",
+        "title": "RPSC Admit Card & Exam City Intimation Download Portal 2026",
+        "org": "Rajasthan Public Service Commission",
+        "last_date": "Active Now",
+        "link": "https://rpsc.rajasthan.gov.in/admitcard"
+    },
+    {
+        "date": today_str,
+        "category": "Admit Cards",
+        "state": "All India (Central)",
+        "title": "RRB Railway Recruitment CEN Exam City Slip & E-Call Letter 2026",
+        "org": "Railway Recruitment Board (RRB)",
+        "last_date": "Active Now",
+        "link": "https://www.rrbcdg.gov.in/"
+    },
+    {
+        "date": today_str,
+        "category": "Results & Cut-Off",
+        "state": "All India (Central)",
+        "title": "UPSC Civil Services / NDA / CDS / Engineering Final Result & Marks 2026",
+        "org": "Union Public Service Commission",
+        "last_date": "Released",
+        "link": "https://upsc.gov.in/exams-related-info/final-result"
+    },
+    {
+        "date": today_str,
+        "category": "Results & Cut-Off",
+        "state": "Rajasthan",
+        "title": "RSSB Rajasthan Exam Final Result, Merit List & Cut-Off Marks 2026",
+        "org": "RSSB Jaipur",
+        "last_date": "Released",
+        "link": "https://rssb.rajasthan.gov.in/results"
+    },
+    {
+        "date": today_str,
+        "category": "Govt / GeM Tenders",
+        "state": "All India (Central)",
+        "title": "Central Public Procurement Portal (CPPP) Active e-Tenders & NIT Notices",
+        "org": "Govt of India (eProcure)",
+        "last_date": "Daily Live Bids",
+        "link": "https://eprocure.gov.in/eprocure/app"
+    },
+    {
+        "date": today_str,
+        "category": "Govt / GeM Tenders",
+        "state": "All India (Central)",
+        "title": "GeM (Government e-Marketplace) Active Govt Bids, RA & Tender Portal",
+        "org": "Ministry of Commerce & Industry",
+        "last_date": "Daily Live Bids",
+        "link": "https://bidplus.gem.gov.in/all-bids"
+    },
+    {
+        "date": today_str,
+        "category": "Govt / GeM Tenders",
+        "state": "Rajasthan",
+        "title": "Rajasthan State e-Procurement Portal (eProc Rajasthan) Active NIT & Tenders",
+        "org": "Govt of Rajasthan",
+        "last_date": "Daily Live Bids",
+        "link": "https://eproc.rajasthan.gov.in/nicgep/app"
+    },
+    {
+        "date": today_str,
+        "category": "Apprentice & NCS Jobs",
+        "state": "All India (Central)",
+        "title": "NAPS National Apprenticeship Promotion Scheme (ITI / Diploma / Graduate) 2026",
+        "org": "Ministry of Skill Development (MSDE)",
+        "last_date": "Open All Year",
+        "link": "https://www.apprenticeshipindia.gov.in/apprenticeship/opportunity"
+    },
+    {
+        "date": today_str,
+        "category": "Apprentice & NCS Jobs",
+        "state": "All India (Central)",
+        "title": "National Career Service (NCS) Govt & PSU Verified Job Vacancies 2026",
+        "org": "Ministry of Labour & Employment",
+        "last_date": "Active Now",
+        "link": "https://www.ncs.gov.in/"
+    },
+    {
+        "date": today_str,
+        "category": "Apprentice & NCS Jobs",
+        "state": "All India (Central)",
+        "title": "RRC Railway Act Apprentice Engagement (10th + ITI) Official Portal 2026",
+        "org": "Indian Railways (RRC)",
+        "last_date": "Check Zone",
+        "link": "https://www.rrcactapprentice.in/"
+    }
+]
 
-                cat = detect_category(title)
-                org = detect_org(title)
-                if org == "Central / State Govt Department":
-                    org = default_org
+for g in guaranteed_entries:
+    if g["title"] not in seen_titles:
+        posts.append(g)
 
-                posts.append({
-                    "id": slugify(title),
-                    "title": title,
-                    "category": cat,
-                    "organization": org,
-                    "state": "Rajasthan" if any(x in title.lower() for x in ["rajasthan", "rpsc", "rssb", "jaipur"]) else "All India",
-                    "advt_no": f"BN-{NOW.strftime('%Y%m')}-{len(posts)+101}",
-                    "post_date": TODAY_STR,
-                    "last_date": "Check Official Notice",
-                    "vacancies": "As per Official Notification",
-                    "qualification": "10th / 12th / Graduate / Diploma (Post-wise)",
-                    "age_limit": "18–40 Years (Relaxation as per Govt Rules)",
-                    "fee": "As per Official Notification",
-                    "apply_url": link or "https://ncs.gov.in/",
-                    "pdf_url": link or "https://ncs.gov.in/",
-                    "official_site": link or "https://www.india.gov.in/",
-                    "summary": desc[:260] if desc else f"Official update for {title}. Verify dates and instructions on the official portal.",
-                    "is_new": True
-                })
-        except Exception as e:
-            print(f"Feed skipped ({url}): {e}")
+output = {
+    "last_updated": sync_time,
+    "total_posts": len(posts),
+    "posts": posts
+}
 
-    return posts[:45]
+with open("data/posts.json", "w", encoding="utf-8") as f:
+    json.dump(output, f, ensure_ascii=False, indent=2)
 
-def main():
-    os.makedirs("data", exist_ok=True)
-    posts = fetch_live_posts()
+# Generate Sitemap
+sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+sitemap.append(f'  <url><loc>https://bharatniyukti.pages.dev/</loc><lastmod>{now_ist.strftime("%Y-%m-%d")}</lastmod><priority>1.0</priority></url>')
+sitemap.append('</urlset>')
+with open("sitemap.xml", "w", encoding="utf-8") as f:
+    f.write("\n".join(sitemap))
 
-    if posts:
-        payload = {
-            "last_updated": TIME_STR,
-            "total": len(posts),
-            "posts": posts
-        }
-        with open("data/posts.json", "w", encoding="utf-8") as f:
-            json.dump(payload, f, ensure_ascii=False, indent=2)
-
-    urls = ["https://bharatniyukti.pages.dev/"] + [
-        f"https://bharatniyukti.pages.dev/#post={p['id']}" for p in posts
-    ]
-    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    for u in urls:
-        sitemap += f"  <url><loc>{u}</loc><lastmod>{TODAY_STR}</lastmod></url>\n"
-    sitemap += "</urlset>\n"
-    with open("sitemap.xml", "w", encoding="utf-8") as f:
-        f.write(sitemap)
-
-    print(f"Updated {len(posts)} live posts at {TIME_STR}")
-
-if __name__ == "__main__":
-    main()
+print(f"Successfully updated {len(posts)} posts across all 5 categories!")
