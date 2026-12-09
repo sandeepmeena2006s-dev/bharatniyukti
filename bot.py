@@ -229,4 +229,4 @@ json.dump({"last_updated": sync_time, "total_posts": len(final_posts), "posts": 
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', f'  <url><loc>https://bharatniyukti.pages.dev/</loc><lastmod>{iso_date}</lastmod><priority>1.0</priority></url>'] + [f'  <url><loc>https://bharatniyukti.pages.dev/{p["link"]}</loc><lastmod>{iso_date}</lastmod><priority>0.85</priority></url>' for p in final_posts] + ['</urlset>']
 open("sitemap.xml", "w", encoding="utf-8").write("\n".join(sm))
 print(f"Done: {len(final_posts)} posts, {ai_calls} deep articles generated.")
-# === END OF BOT.PY ==
+# === END OF BOT.PY ===
