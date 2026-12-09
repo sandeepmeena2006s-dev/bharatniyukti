@@ -3,278 +3,483 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BharatNiyukti.in — सरकारी नौकरी, रिजल्ट, एडमिट कार्ड, Exam Guides एवं GeM निविदा पोर्टल</title>
-  <meta name="description" content="BharatNiyukti.in — Latest Govt Jobs, Rajasthan Vacancies, Admit Cards, Results, Cut-Off, Syllabus Guides, GeM Tenders, Free Photo Resizer & Age Calculator." />
+  <title>BharatNiyukti.in — सरकारी नौकरी, Admit Card, Results, Exam Guides & GeM Tenders</title>
+  <meta name="description" content="BharatNiyukti.in — भारत की सबसे तेज़ और विश्वसनीय सरकारी भर्ती, एडमिट कार्ड, परीक्षा परिणाम, सिलेबस गाइड और GeM टेंडर सूचना पोर्टल।" />
   <style>
-    :root { --navy: #0f2942; --saffron: #ff6b00; --green: #138808; --bg: #f3f5f8; --card: #ffffff; --border: #dce3ec; --text: #1e293b; --muted: #64748b; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; }
-    .top-bar { background: #091a2c; color: #cbd5e1; font-size: 12px; padding: 6px 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
-    .sync-badge { color: #4ade80; font-weight: 600; }
-    header { background: linear-gradient(135deg, var(--navy), #1e4268); color: #fff; padding: 18px 16px; border-bottom: 4px solid var(--saffron); }
-    header h1 { font-size: 24px; letter-spacing: -0.5px; }
-    header h1 span { color: #fbbf24; }
-    header p { font-size: 13px; color: #e2e8f0; margin-top: 4px; }
-    nav { background: #16324f; display: flex; overflow-x: auto; white-space: nowrap; scrollbar-width: none; position: sticky; top: 0; z-index: 50; }
-    nav::-webkit-scrollbar { display: none; }
-    nav button { background: none; border: none; color: #e2e8f0; padding: 12px 15px; font-size: 13.5px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; }
-    nav button.active { color: #fbbf24; border-bottom-color: #fbbf24; background: rgba(255, 255, 255, 0.06); }
-    .ticker-wrap { background: #fff; border-bottom: 1px solid var(--border); display: flex; align-items: center; overflow: hidden; height: 36px; }
-    .ticker-label { background: #dc2626; color: #fff; font-size: 11px; font-weight: 700; padding: 0 12px; height: 100%; display: flex; align-items: center; white-space: nowrap; z-index: 2; }
-    .ticker-track { display: flex; white-space: nowrap; animation: scrollTicker 32s linear infinite; padding-left: 16px; font-size: 13px; font-weight: 500; }
-    .ticker-track a { color: var(--navy); text-decoration: none; margin-right: 28px; }
-    @keyframes scrollTicker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    .container { max-width: 1120px; margin: 16px auto; padding: 0 12px; }
-    .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-bottom: 16px; }
-    .q-box { background: var(--navy); color: #fff; padding: 12px; border-radius: 8px; text-align: center; font-weight: 700; font-size: 13px; cursor: pointer; border-left: 4px solid var(--saffron); text-decoration: none; display: block; }
-    .q-box:nth-child(even) { background: #1b3b5c; border-left-color: #22c55e; }
-    .filter-bar { background: var(--card); padding: 12px; border-radius: 8px; border: 1px solid var(--border); display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    @media (max-width: 680px) { .filter-bar { grid-template-columns: 1fr; } }
-    .filter-bar input, .filter-bar select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
-    .posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin-bottom: 24px; }
-    .post-card { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.15s; }
-    .post-card:hover { transform: translateY(-2px); border-color: #94a3b8; }
-    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: #e0f2fe; color: #0369a1; }
-    .tag.st { background: #fef3c7; color: #92400e; }
-    .post-card h3 { font-size: 15.5px; color: var(--navy); margin-bottom: 6px; }
-    .post-card h3 a { color: inherit; text-decoration: none; }
-    .post-card h3 a:hover { color: var(--saffron); text-decoration: underline; }
-    .meta { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
-    .card-actions { display: flex; gap: 8px; }
-    .btn-read { flex: 1; text-align: center; background: var(--navy); color: #fff; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600; }
-    .btn-off { background: #f1f5f9; color: var(--navy); border: 1px solid #cbd5e1; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12.5px; font-weight: 600; }
-    .tools-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 24px 0; }
-    .tool-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-    .tool-card h2 { font-size: 17px; color: var(--navy); margin-bottom: 10px; border-bottom: 2px solid #f1f5f9; padding-bottom: 6px; }
-    .tool-row { margin-bottom: 10px; font-size: 13.5px; }
-    .tool-row label { display: block; font-weight: 600; margin-bottom: 4px; }
-    .tool-row input { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
-    .btn-tool { background: var(--green); color: #fff; border: none; padding: 9px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; width: 100%; }
-    .tool-out { margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--navy); }
-    footer { background: var(--navy); color: #cbd5e1; text-align: center; padding: 18px 12px; font-size: 12.5px; margin-top: 30px; }
+    :root {
+      --navy: #0c2644;
+      --navy-dark: #081b31;
+      --saffron: #ff6b00;
+      --green: #138808;
+      --blue: #1d63dc;
+      --purple: #6d28d9;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #dde4ee;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Header & Tricolor Strip */
+    header { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+    .nav-wrap { max-width: 1200px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .emblem { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .brand-title { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; display: flex; align-items: center; gap: 6px; }
+    .brand-sub { font-size: 11px; color: #cbd5e1; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.15s; cursor: pointer; }
+    .nav-links a:hover, .nav-links a.active { color: #fbbf24; }
+    .menu-btn { display: none; background: transparent; border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 18px; cursor: pointer; }
+    .tricolor { height: 4px; display: grid; grid-template-columns: 1fr 1fr 1fr; }
+    .tricolor span:nth-child(1) { background: var(--saffron); }
+    .tricolor span:nth-child(2) { background: #ffffff; }
+    .tricolor span:nth-child(3) { background: var(--green); }
+
+    /* Mobile Drawer */
+    .mobile-nav { display: none; background: var(--navy-dark); padding: 10px 16px 14px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .mobile-nav.open { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mobile-nav a { color: #f1f5f9; text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 7px 10px; border-radius: 6px; background: rgba(255,255,255,0.06); }
+
+    /* Ticker */
+    .ticker-bar { background: #fef3c7; border-bottom: 1px solid #fde68a; padding: 7px 16px; font-size: 13px; color: #78350f; text-align: center; font-weight: 600; }
+    .ticker-bar a { color: #92400e; text-decoration: none; }
+    .ticker-bar a:hover { text-decoration: underline; }
+
+    /* Container */
+    .container { max-width: 1200px; margin: 0 auto; padding: 18px 16px 36px; }
+
+    /* Search & Trending */
+    .search-section { max-width: 720px; margin: 4px auto 22px; text-align: center; }
+    .search-box { position: relative; display: flex; align-items: center; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; box-shadow: 0 3px 12px rgba(15,41,66,0.06); overflow: hidden; }
+    .search-box:focus-within { border-color: var(--blue); }
+    .search-box input { width: 100%; border: none; outline: none; padding: 13px 44px 13px 16px; font-size: 15px; color: var(--text); }
+    .search-icon { position: absolute; right: 14px; color: var(--muted); font-size: 17px; pointer-events: none; }
+    .trending { margin-top: 9px; font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; align-items: center; }
+    .trending strong { color: var(--text); }
+    .trending button { background: none; border: none; color: #1d4ed8; font-weight: 600; font-size: 12.5px; cursor: pointer; padding: 0 4px; }
+    .trending button:hover { text-decoration: underline; }
+
+    /* 4 Category Grid Boxes */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .cat-card { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1.5px solid var(--border); display: flex; flex-direction: column; }
+    .cat-card.orange { border-color: #fdba74; }
+    .cat-card.blue { border-color: #93c5fd; }
+    .cat-card.green { border-color: #6ee7b7; }
+    .cat-card.purple { border-color: #c4b5fd; }
+
+    .cat-head { padding: 14px 15px; color: #fff; position: relative; }
+    .cat-card.orange .cat-head { background: linear-gradient(135deg, #ff7a00, #ea580c); }
+    .cat-card.blue .cat-head { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .cat-card.green .cat-head { background: linear-gradient(135deg, #10b981, #059669); }
+    .cat-card.purple .cat-head { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+
+    .cat-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .cat-ico { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .cat-pill { background: rgba(255,255,255,0.92); color: #0f172a; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+    .cat-head h2 { font-size: 16.5px; font-weight: 800; }
+
+    .cat-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .live-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; color: #dc2626; margin-bottom: 8px; letter-spacing: 0.4px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #dc2626; }
+    .cat-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .cat-list li { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; line-height: 1.35; }
+    .cat-list li::before { content: "•"; font-weight: 900; font-size: 15px; line-height: 1.1; }
+    .cat-card.orange .cat-list li::before { color: #ea580c; }
+    .cat-card.blue .cat-list li::before { color: #2563eb; }
+    .cat-card.green .cat-list li::before { color: #059669; }
+    .cat-card.purple .cat-list li::before { color: #7c3aed; }
+    .cat-list a { color: #1e293b; text-decoration: none; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .cat-list a:hover { color: #1d4ed8; text-decoration: underline; }
+    .cat-more { margin-top: 10px; padding-top: 8px; border-top: 1px dashed #e2e8f0; text-align: right; }
+    .cat-more button { background: none; border: none; font-size: 12px; font-weight: 700; color: #0369a1; cursor: pointer; }
+
+    /* Main 2-Column Layout */
+    .main-grid { display: grid; grid-template-columns: 1fr 310px; gap: 20px; align-items: start; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; margin-bottom: 8px; }
+    .panel-head h3 { font-size: 17px; font-weight: 800; color: var(--navy); }
+    .sync-badge { font-size: 11.5px; color: var(--muted); background: #f1f5f9; padding: 3px 9px; border-radius: 6px; font-weight: 600; }
+
+    /* Updates Rows */
+    .update-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 4px; border-bottom: 1px solid #eef2f6; }
+    .update-row:last-child { border-bottom: none; }
+    .u-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .u-date { font-size: 11.5px; color: var(--muted); white-space: nowrap; min-width: 74px; font-weight: 600; }
+    .u-info { min-width: 0; flex: 1; }
+    .u-title { display: block; font-size: 14.5px; font-weight: 700; color: #0f172a; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .u-title:hover { color: #1d4ed8; text-decoration: underline; }
+    .u-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .u-btn { padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; color: #fff; flex-shrink: 0; }
+    .u-btn.new { background: #ef4444; }
+    .u-btn.active { background: #f97316; }
+    .u-btn.apply { background: #2563eb; }
+    .u-btn.guide { background: #059669; }
+
+    .load-more-wrap { text-align: center; margin-top: 14px; }
+    .load-more-btn { background: var(--navy); color: #fff; border: none; padding: 10px 22px; border-radius: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .load-more-btn:hover { background: #1e3a5f; }
+
+    /* Sidebar */
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
+    .side-title { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .f-pill { padding: 6px 12px; border-radius: 7px; border: 1px solid #cbd5e1; background: #fff; color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+    .f-pill.active, .f-pill:hover { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+    .side-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .side-links a { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px; text-decoration: none; color: #1e293b; font-size: 13px; font-weight: 600; }
+    .side-links a:hover { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+
+    footer { background: var(--navy); color: #cbd5e1; text-align: center; padding: 20px 16px; font-size: 13px; border-top: 3px solid var(--saffron); }
+    footer strong { color: #fff; }
+
+    /* Responsive Breakpoints (Tablet & Mobile) */
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .menu-btn { display: inline-block; }
+      .brand-title { font-size: 18px; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .cat-head { padding: 11px 12px; }
+      .cat-head h2 { font-size: 14.5px; }
+      .cat-body { padding: 10px 11px; }
+      .cat-list li { font-size: 12px; }
+      .u-left { flex-direction: column; align-items: flex-start; gap: 2px; }
+      .u-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 13.5px; }
+      .panel { padding: 14px; }
+    }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <span>🇮🇳 BharatNiyukti.in — All India & Rajasthan Govt Jobs, Exam Guides & Tenders</span>
-    <span class="sync-badge" id="syncTime">⚡ Auto-Sync Active</span>
-  </div>
 
   <header>
-    <h1>Bharat<span>Niyukti</span>.in</h1>
-    <p>सरकारी नौकरी, एडमिट कार्ड, रिजल्ट, Cut-Off & Syllabus Guides, GeM निविदा एवं Student Form Tools</p>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <div class="emblem">🏛️</div>
+        <div>
+          <span class="brand-title">BharatNiyukti.in 🇮🇳</span>
+          <span class="brand-sub">भारत नियुक्ति — सरकारी नौकरी एवं परीक्षा पोर्टल</span>
+        </div>
+      </a>
+      <nav class="nav-links" id="desktopNav">
+        <a class="active" onclick="resetFilters(this)">Home</a>
+        <a onclick="filterCategory('Latest Govt Jobs', this)">Latest Jobs</a>
+        <a onclick="filterCategory('Admit Cards', this)">Admit Card</a>
+        <a onclick="filterCategory('Results & Cut-Off', this)">Results</a>
+        <a onclick="filterCategory('Govt / GeM Tenders', this)">GeM Tenders</a>
+        <a onclick="filterCategory('Educational & Exam Guides', this)">Exam Guides</a>
+      </nav>
+      <button class="menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a onclick="resetFilters(); toggleMobileMenu();">🏠 Home</a>
+      <a onclick="filterCategory('Latest Govt Jobs'); toggleMobileMenu();">💼 Latest Jobs</a>
+      <a onclick="filterCategory('Admit Cards'); toggleMobileMenu();">🪪 Admit Card</a>
+      <a onclick="filterCategory('Results & Cut-Off'); toggleMobileMenu();">📊 Results</a>
+      <a onclick="filterCategory('Govt / GeM Tenders'); toggleMobileMenu();">📑 GeM Tenders</a>
+      <a onclick="filterCategory('Educational & Exam Guides'); toggleMobileMenu();">📚 Exam Guides</a>
+    </div>
+    <div class="tricolor"><span></span><span></span><span></span></div>
   </header>
 
-  <nav id="navTabs">
-    <button class="active" data-cat="ALL">All Updates</button>
-    <button data-cat="Latest Govt Jobs">Latest Govt Jobs</button>
-    <button data-cat="Educational & Exam Guides">Educational & Exam Guides</button>
-    <button data-cat="Admit Cards">Admit Cards</button>
-    <button data-cat="Results & Cut-Off">Results & Cut-Off</button>
-    <button data-cat="Govt / GeM Tenders">Govt / GeM Tenders</button>
-    <button data-cat="Apprentice & NCS Jobs">Apprentice & NCS</button>
-  </nav>
-
-  <div class="ticker-wrap">
-    <div class="ticker-label">LIVE UPDATES</div>
-    <div class="ticker-track" id="tickerTrack">
-      <a href="#postsGrid">Loading latest notifications, exam guides & tenders...</a>
-    </div>
+  <div class="ticker-bar" id="tickerBar">
+    🔥 RSSB Rajasthan CET, SSC CGL 2027, GeM Tenders & Railway Apprentice Updates Live Now!
   </div>
 
-  <div class="container">
-    <div class="quick-grid">
-      <a class="q-box" href="#postsGrid" onclick="quickFilter('Educational & Exam Guides')">📚 Syllabus & Cut-Off Guides</a>
-      <a class="q-box" href="#postsGrid" onclick="quickFilter('Latest Govt Jobs')">🏛️ Central & State Jobs</a>
-      <a class="q-box" href="#postsGrid" onclick="quickFilter('Govt / GeM Tenders')">📑 Live GeM / eProcure Tenders</a>
-      <a class="q-box" href="#studentTools">🛠️ Photo Resizer & Age Calc</a>
-    </div>
+  <main class="container">
+    <!-- Search & Trending -->
+    <section class="search-section">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search Job, Admit Card, Result, or Tender..." oninput="applyFilters()" />
+        <span class="search-icon">🔍</span>
+      </div>
+      <div class="trending">
+        <strong>Trending:</strong>
+        <button onclick="quickSearch('SSC Steno')">SSC Steno</button> |
+        <button onclick="quickSearch('Rajasthan CET')">Rajasthan CET</button> |
+        <button onclick="quickSearch('GeM')">GeM Tenders</button> |
+        <button onclick="quickSearch('Apprentice')">Railway Apprentice</button>
+      </div>
+    </section>
 
-    <div class="filter-bar">
-      <input type="text" id="searchInput" placeholder="Search SSC, RPSC, Railway, Syllabus, Cut-Off, Tender..." />
-      <select id="catSelect">
-        <option value="ALL">All Categories</option>
-        <option value="Latest Govt Jobs">Latest Govt Jobs</option>
-        <option value="Educational & Exam Guides">Educational & Exam Guides</option>
-        <option value="Admit Cards">Admit Cards</option>
-        <option value="Results & Cut-Off">Results & Cut-Off</option>
-        <option value="Govt / GeM Tenders">Govt / GeM Tenders</option>
-        <option value="Apprentice & NCS Jobs">Apprentice & NCS Jobs</option>
-      </select>
-      <select id="stateSelect">
-        <option value="ALL">All India + States</option>
-        <option value="Rajasthan">Rajasthan</option>
-        <option value="All India (Central)">All India (Central)</option>
-      </select>
-    </div>
-
-    <div class="posts-grid" id="postsGrid"></div>
-
-    <div class="tools-section" id="studentTools">
-      <div class="tool-card">
-        <h2>📷 Exam Form Photo Resizer (20KB–50KB + Name/DOP)</h2>
-        <div class="tool-row">
-          <label>Select Photo:</label>
-          <input type="file" id="photoInput" accept="image/*" />
+    <!-- 4 Colorful Category Boxes -->
+    <section class="grid-4">
+      <!-- Box 1: Latest Govt Jobs -->
+      <div class="cat-card orange">
+        <div class="cat-head">
+          <div class="cat-top">
+            <div class="cat-ico">💼</div>
+            <span class="cat-pill" id="countJobs">Active</span>
+          </div>
+          <h2>Latest Govt Jobs</h2>
         </div>
-        <div class="tool-row">
-          <label>Candidate Name (Optional):</label>
-          <input type="text" id="photoName" placeholder="e.g. SANDEEP MEENA" />
+        <div class="cat-body">
+          <div>
+            <div class="live-tag"><span class="live-dot"></span> LIVE</div>
+            <ul class="cat-list" id="boxJobs"><li>Loading updates...</li></ul>
+          </div>
+          <div class="cat-more"><button onclick="filterCategory('Latest Govt Jobs')">View All Jobs →</button></div>
         </div>
-        <div class="tool-row">
-          <label>Date of Photo (DOP - Optional):</label>
-          <input type="text" id="photoDop" placeholder="e.g. 09-12-2026" />
-        </div>
-        <button class="btn-tool" onclick="resizePhoto()">Compress & Download Form Photo</button>
-        <div class="tool-out" id="photoStatus"></div>
       </div>
 
-      <div class="tool-card">
-        <h2>🎂 Government Exam Age Calculator</h2>
-        <div class="tool-row">
-          <label>Date of Birth (DOB):</label>
-          <input type="date" id="dobInput" />
+      <!-- Box 2: Admit Cards -->
+      <div class="cat-card blue">
+        <div class="cat-head">
+          <div class="cat-top">
+            <div class="cat-ico">🪪</div>
+            <span class="cat-pill" id="countAdmit">New Updates</span>
+          </div>
+          <h2>Admit Cards</h2>
         </div>
-        <div class="tool-row">
-          <label>Age As On Date (Notification Cut-Off):</label>
-          <input type="date" id="asOnInput" />
+        <div class="cat-body">
+          <div>
+            <div class="live-tag"><span class="live-dot"></span> LIVE</div>
+            <ul class="cat-list" id="boxAdmit"><li>Loading updates...</li></ul>
+          </div>
+          <div class="cat-more"><button onclick="filterCategory('Admit Cards')">View All Admit Cards →</button></div>
         </div>
-        <button class="btn-tool" onclick="calcAge()">Calculate Exact Age</button>
-        <div class="tool-out" id="ageResult"></div>
       </div>
-    </div>
-  </div>
+
+      <!-- Box 3: Exam Results -->
+      <div class="cat-card green">
+        <div class="cat-head">
+          <div class="cat-top">
+            <div class="cat-ico">📋</div>
+            <span class="cat-pill" id="countResults">Latest Out</span>
+          </div>
+          <h2>Exam Results</h2>
+        </div>
+        <div class="cat-body">
+          <div>
+            <div class="live-tag"><span class="live-dot"></span> LIVE</div>
+            <ul class="cat-list" id="boxResults"><li>Loading updates...</li></ul>
+          </div>
+          <div class="cat-more"><button onclick="filterCategory('Results & Cut-Off')">View All Results →</button></div>
+        </div>
+      </div>
+
+      <!-- Box 4: Govt & GeM Tenders -->
+      <div class="cat-card purple">
+        <div class="cat-head">
+          <div class="cat-top">
+            <div class="cat-ico">⚖️</div>
+            <span class="cat-pill" id="countTenders">MSME & Contractor</span>
+          </div>
+          <h2>Govt & GeM Tenders</h2>
+        </div>
+        <div class="cat-body">
+          <div>
+            <div class="live-tag"><span class="live-dot"></span> LIVE</div>
+            <ul class="cat-list" id="boxTenders"><li>Loading updates...</li></ul>
+          </div>
+          <div class="cat-more"><button onclick="filterCategory('Govt / GeM Tenders')">View All Tenders →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Content -->
+    <section class="main-grid" id="updatesSection">
+      <!-- Left: Latest Updates -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3 id="listHeading">🔥 Latest Updates (ताज़ा सरकारी भर्तियां और सूचनाएं)</h3>
+          <span class="sync-badge" id="syncBadge">Syncing...</span>
+        </div>
+        <div id="updatesList"></div>
+        <div class="load-more-wrap">
+          <button class="load-more-btn" id="loadMoreBtn" onclick="showMorePosts()" style="display:none;">Load More Updates ↓</button>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: State Filters, Exam Guides & Official Links -->
+      <aside class="sidebar">
+        <div class="panel">
+          <div class="side-title">State & Region Filters</div>
+          <div class="filter-pills" id="statePills">
+            <button class="f-pill active" onclick="filterState('ALL', this)">All India</button>
+            <button class="f-pill" onclick="filterState('Rajasthan', this)">Rajasthan</button>
+            <button class="f-pill" onclick="filterState('All India (Central)', this)">Central Govt</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="side-title">📚 Exam Guides & Syllabus</div>
+          <ul class="side-links" id="sidebarGuides">
+            <li><a href="#" onclick="filterCategory('Educational & Exam Guides'); return false;">Loading guides...</a></li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="side-title">🔗 Direct Official Portals</div>
+          <ul class="side-links">
+            <li><a href="https://ssc.gov.in/" target="_blank" rel="noopener">SSC Official Portal <span>↗</span></a></li>
+            <li><a href="https://rpsc.rajasthan.gov.in/" target="_blank" rel="noopener">RPSC Rajasthan <span>↗</span></a></li>
+            <li><a href="https://rssb.rajasthan.gov.in/" target="_blank" rel="noopener">RSSB Jaipur <span>↗</span></a></li>
+            <li><a href="https://gem.gov.in/" target="_blank" rel="noopener">GeM Tender Portal <span>↗</span></a></li>
+            <li><a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">National Career Service <span>↗</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
 
   <footer>
-    © 2026 BharatNiyukti.in | Independent Educational, Recruitment & Tender Information Portal. Always verify details on official government websites.
+    <strong>BharatNiyukti.in</strong> — 100% Autonomous Government Jobs, Competitive Exams, Syllabus Guides & GeM Tenders Portal<br />
+    <span style="font-size:12px; opacity:0.85;">Disclaimer: Information is compiled for educational & candidate guidance. Always verify final dates on official government websites.</span>
   </footer>
 
   <script>
     let allPosts = [];
-    let activeCat = 'ALL';
+    let filteredPosts = [];
+    let visibleCount = 15;
+    let activeCategory = 'ALL';
+    let activeState = 'ALL';
 
-    document.getElementById('asOnInput').valueAsDate = new Date();
+    function toggleMobileMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
 
-    async function loadPosts() {
-      try {
-        const res = await fetch('data/posts.json?v=' + Date.now());
-        const data = await res.json();
-        allPosts = data.posts || [];
-        if (data.last_updated) {
-          document.getElementById('syncTime').textContent = '⚡ Updated: ' + data.last_updated;
-        }
-        renderTicker();
-        renderPosts();
-      } catch (e) {
-        document.getElementById('postsGrid').innerHTML = '<p>Updating latest posts... Please refresh in 1 minute.</p>';
+    function escapeHtml(str) {
+      return (str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function fillBox(elId, posts, fallbackPosts) {
+      const el = document.getElementById(elId);
+      const list = (posts.length ? posts : fallbackPosts).slice(0, 3);
+      if (!list.length) {
+        el.innerHTML = '<li>No active updates right now</li>';
+        return;
       }
+      el.innerHTML = list.map(p => `<li><a href="${escapeHtml(p.link)}">${escapeHtml(p.title)}</a></li>`).join('');
     }
 
-    function renderTicker() {
-      const top = allPosts.slice(0, 8);
-      if (!top.length) return;
-      const html = top.map(p => `<a href="${p.link}">🔸 [${p.category}] ${p.title}</a>`).join('');
-      document.getElementById('tickerTrack').innerHTML = html + html;
-    }
-
-    function renderPosts() {
-      const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      const st = document.getElementById('stateSelect').value;
-      const filtered = allPosts.filter(p => {
-        const matchCat = activeCat === 'ALL' || p.category === activeCat;
-        const matchState = st === 'ALL' || p.state === st;
-        const matchQ = !q || (p.title + ' ' + p.org + ' ' + p.category + ' ' + p.state).toLowerCase().includes(q);
-        return matchCat && matchState && matchQ;
-      });
-
-      const grid = document.getElementById('postsGrid');
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="post-card"><p>No matching posts found. Try clearing filters.</p></div>';
+    function renderUpdates() {
+      const container = document.getElementById('updatesList');
+      const slice = filteredPosts.slice(0, visibleCount);
+      if (!slice.length) {
+        container.innerHTML = '<p style="padding:18px 4px; color:#64748b;">No matching updates found. Try clearing filters or searching another keyword.</p>';
+        document.getElementById('loadMoreBtn').style.display = 'none';
         return;
       }
 
-      grid.innerHTML = filtered.map(p => `
-        <article class="post-card">
-          <div>
-            <div class="tags">
-              <span class="tag">${p.category}</span>
-              <span class="tag st">${p.state}</span>
+      container.innerHTML = slice.map((p, idx) => {
+        let btnClass = 'apply', btnText = 'Apply Now';
+        if (p.category.includes('Guide')) { btnClass = 'guide'; btnText = 'Read Guide'; }
+        else if (p.category.includes('Tender')) { btnClass = 'active'; btnText = 'View Bid'; }
+        else if (idx < 2) { btnClass = 'new'; btnText = 'NEW'; }
+        else if (p.category.includes('Admit') || p.category.includes('Result')) { btnClass = 'apply'; btnText = 'Check Now'; }
+
+        return `
+          <div class="update-row">
+            <div class="u-left">
+              <span class="u-date">${escapeHtml(p.date)}</span>
+              <div class="u-info">
+                <a class="u-title" href="${escapeHtml(p.link)}">${escapeHtml(p.title)}</a>
+                <div class="u-meta">${escapeHtml(p.org)} • ${escapeHtml(p.state)} • ${escapeHtml(p.category)}</div>
+              </div>
             </div>
-            <h3><a href="${p.link}">${p.title}</a></h3>
-            <div class="meta">🏛️ ${p.org} &nbsp;|&nbsp; 📅 ${p.date}</div>
+            <a class="u-btn ${btnClass}" href="${escapeHtml(p.link)}">${btnText}</a>
           </div>
-          <div class="card-actions">
-            <a class="btn-read" href="${p.link}">Read Full Article →</a>
-            ${p.official_link ? `<a class="btn-off" href="${p.official_link}" target="_blank" rel="noopener">Official ↗</a>` : ''}
-          </div>
-        </article>
-      `).join('');
+        `;
+      }).join('');
+
+      document.getElementById('loadMoreBtn').style.display = visibleCount < filteredPosts.length ? 'inline-block' : 'none';
     }
 
-    function quickFilter(cat) {
-      activeCat = cat;
-      document.getElementById('catSelect').value = cat;
-      document.querySelectorAll('#navTabs button').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
-      renderPosts();
+    function applyFilters() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      filteredPosts = allPosts.filter(p => {
+        const matchCat = activeCategory === 'ALL' || p.category === activeCategory;
+        const matchState = activeState === 'ALL' || p.state === activeState;
+        const matchQ = !q || (p.title + ' ' + p.org + ' ' + p.category + ' ' + p.state).toLowerCase().includes(q);
+        return matchCat && matchState && matchQ;
+      });
+      visibleCount = 15;
+      const heading = activeCategory === 'ALL'
+        ? '🔥 Latest Updates (ताज़ा सरकारी भर्तियां और सूचनाएं)'
+        : `📌 ${activeCategory} (${filteredPosts.length})`;
+      document.getElementById('listHeading').textContent = heading;
+      renderUpdates();
     }
 
-    document.querySelectorAll('#navTabs button').forEach(btn => {
-      btn.addEventListener('click', () => quickFilter(btn.dataset.cat));
-    });
-    document.getElementById('catSelect').addEventListener('change', e => quickFilter(e.target.value));
-    document.getElementById('stateSelect').addEventListener('change', renderPosts);
-    document.getElementById('searchInput').addEventListener('input', renderPosts);
+    function filterCategory(cat, el) {
+      activeCategory = cat;
+      document.querySelectorAll('#desktopNav a').forEach(a => a.classList.remove('active'));
+      if (el) el.classList.add('active');
+      applyFilters();
+      document.getElementById('updatesSection').scrollIntoView({ behavior: 'smooth' });
+    }
 
-    function resizePhoto() {
-      const file = document.getElementById('photoInput').files[0];
-      if (!file) return alert('Please select a photo first.');
-      const name = document.getElementById('photoName').value.trim();
-      const dop = document.getElementById('photoDop').value.trim();
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = 280;
-        canvas.height = (name || dop) ? 360 : 320;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, 280, 320);
-        if (name || dop) {
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 315, 280, 45);
-          ctx.fillStyle = '#000000';
-          ctx.font = 'bold 13px sans-serif';
-          ctx.textAlign = 'center';
-          if (name) ctx.fillText(name, 140, 333);
-          if (dop) ctx.fillText('DOP: ' + dop, 140, 351);
+    function filterState(st, btn) {
+      activeState = st;
+      document.querySelectorAll('#statePills .f-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      applyFilters();
+    }
+
+    function quickSearch(term) {
+      document.getElementById('searchInput').value = term;
+      applyFilters();
+      document.getElementById('updatesSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetFilters(el) {
+      activeCategory = 'ALL';
+      activeState = 'ALL';
+      document.getElementById('searchInput').value = '';
+      document.querySelectorAll('#desktopNav a').forEach(a => a.classList.remove('active'));
+      if (el) el.classList.add('active');
+      document.querySelectorAll('#statePills .f-pill').forEach((b, i) => b.classList.toggle('active', i === 0));
+      applyFilters();
+    }
+
+    function showMorePosts() {
+      visibleCount += 15;
+      renderUpdates();
+    }
+
+    fetch('data/posts.json?v=' + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        allPosts = data.posts || [];
+        document.getElementById('syncBadge').textContent = 'Updated: ' + (data.last_updated || 'Today');
+
+        const jobs = allPosts.filter(p => p.category === 'Latest Govt Jobs' || p.category === 'Apprentice & NCS Jobs');
+        const admits = allPosts.filter(p => p.category === 'Admit Cards');
+        const results = allPosts.filter(p => p.category === 'Results & Cut-Off');
+        const tenders = allPosts.filter(p => p.category === 'Govt / GeM Tenders');
+        const guides = allPosts.filter(p => p.category === 'Educational & Exam Guides');
+
+        document.getElementById('countJobs').textContent = (jobs.length || 10) + '+ Openings';
+        document.getElementById('countAdmit').textContent = (admits.length || 5) + ' Updates';
+        document.getElementById('countResults').textContent = (results.length || 5) + ' Latest Out';
+
+        fillBox('boxJobs', jobs, allPosts);
+        fillBox('boxAdmit', admits, guides);
+        fillBox('boxResults', results, guides);
+        fillBox('boxTenders', tenders, guides);
+
+        if (guides.length) {
+          document.getElementById('sidebarGuides').innerHTML = guides.slice(0, 4).map(g =>
+            `<li><a href="${escapeHtml(g.link)}">${escapeHtml(g.title.slice(0, 42))}... <span>→</span></a></li>`
+          ).join('');
         }
-        canvas.toBlob(blob => {
-          const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'BharatNiyukti_Form_Photo.jpg';
-          a.click();
-          document.getElementById('photoStatus').textContent = '✅ Ready! Size: ' + Math.round(blob.size / 1024) + ' KB';
-        }, 'image/jpeg', 0.72);
-      };
-      img.src = URL.createObjectURL(file);
-    }
 
-    function calcAge() {
-      const dobVal = document.getElementById('dobInput').value;
-      const asOnVal = document.getElementById('asOnInput').value;
-      if (!dobVal || !asOnVal) return alert('Select both dates.');
-      const dob = new Date(dobVal);
-      const asOn = new Date(asOnVal);
-      let years = asOn.getFullYear() - dob.getFullYear();
-      let months = asOn.getMonth() - dob.getMonth();
-      let days = asOn.getDate() - dob.getDate();
-      if (days < 0) { months--; days += 30; }
-      if (months < 0) { years--; months += 12; }
-      document.getElementById('ageResult').textContent = `✅ Exact Age: ${years} Years, ${months} Months, ${days} Days`;
-    }
+        if (allPosts.length) {
+          const top = allPosts[0];
+          document.getElementById('tickerBar').innerHTML = `🔥 LIVE: <a href="${escapeHtml(top.link)}">${escapeHtml(top.title)}</a>`;
+        }
 
-    loadPosts();
+        applyFilters();
+      })
+      .catch(() => {
+        document.getElementById('syncBadge').textContent = 'Live Portal Ready';
+      });
   </script>
 </body>
 </html>
