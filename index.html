@@ -3,18 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BharatNiyukti.in — सरकारी नौकरी, रिजल्ट, एडमिट कार्ड एवं GeM निविदा पोर्टल</title>
+  <title>BharatNiyukti.in — सरकारी नौकरी, रिजल्ट, एडमिट कार्ड, Exam Guides एवं GeM निविदा पोर्टल</title>
+  <meta name="description" content="BharatNiyukti.in — Latest Govt Jobs, Rajasthan Vacancies, Admit Cards, Results, Cut-Off, Syllabus Guides, GeM Tenders, Free Photo Resizer & Age Calculator." />
   <style>
-    :root {
-      --navy: #0f2942;
-      --saffron: #ff6b00;
-      --green: #138808;
-      --bg: #f3f5f8;
-      --card: #ffffff;
-      --border: #dce3ec;
-      --text: #1e293b;
-      --muted: #64748b;
-    }
+    :root { --navy: #0f2942; --saffron: #ff6b00; --green: #138808; --bg: #f3f5f8; --card: #ffffff; --border: #dce3ec; --text: #1e293b; --muted: #64748b; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.5; }
     .top-bar { background: #091a2c; color: #cbd5e1; font-size: 12px; padding: 6px 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
@@ -26,7 +18,7 @@
     nav { background: #16324f; display: flex; overflow-x: auto; white-space: nowrap; scrollbar-width: none; position: sticky; top: 0; z-index: 50; }
     nav::-webkit-scrollbar { display: none; }
     nav button { background: none; border: none; color: #e2e8f0; padding: 12px 15px; font-size: 13.5px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; }
-    nav button.active { color: #fbbf24; border-bottom-color: #fbbf24; background: rgba(255,255,255,0.06); }
+    nav button.active { color: #fbbf24; border-bottom-color: #fbbf24; background: rgba(255, 255, 255, 0.06); }
     .ticker-wrap { background: #fff; border-bottom: 1px solid var(--border); display: flex; align-items: center; overflow: hidden; height: 36px; }
     .ticker-label { background: #dc2626; color: #fff; font-size: 11px; font-weight: 700; padding: 0 12px; height: 100%; display: flex; align-items: center; white-space: nowrap; z-index: 2; }
     .ticker-track { display: flex; white-space: nowrap; animation: scrollTicker 32s linear infinite; padding-left: 16px; font-size: 13px; font-weight: 500; }
@@ -34,313 +26,255 @@
     @keyframes scrollTicker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     .container { max-width: 1120px; margin: 16px auto; padding: 0 12px; }
     .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-bottom: 16px; }
-    .q-card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--navy); border-radius: 8px; padding: 12px; cursor: pointer; transition: 0.15s; }
-    .q-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
-    .q-card h3 { font-size: 14px; color: var(--navy); }
-    .q-card p { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .filter-box { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; margin-bottom: 16px; }
-    @media (max-width: 720px) { .filter-box { grid-template-columns: 1fr; } }
-    .filter-box input, .filter-box select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
-    .btn-reset { background: #e2e8f0; border: none; border-radius: 6px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
-    .board { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 22px; }
-    .board-head { background: var(--navy); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .count-pill { background: #fbbf24; color: #0f172a; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
-    .post-list { display: flex; flex-direction: column; }
-    .post-item { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .post-item:last-child { border-bottom: none; }
-    .post-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 5px; font-size: 12px; }
-    .badge-cat { background: #e0f2fe; color: #0369a1; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
-    .badge-state { background: #fef3c7; color: #92400e; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
-    .badge-date { color: var(--muted); font-weight: 500; }
-    .post-title { font-size: 15px; font-weight: 700; color: #0f172a; text-decoration: none; display: block; margin-bottom: 4px; }
-    .post-title:hover { color: #0369a1; text-decoration: underline; }
-    .post-org { font-size: 12.5px; color: var(--muted); }
-    .btn-view { background: var(--navy); color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 6px; white-space: nowrap; }
-    .btn-view:hover { background: var(--saffron); }
-    .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
-    @media (max-width: 768px) { .tools-grid { grid-template-columns: 1fr; } }
+    .q-box { background: var(--navy); color: #fff; padding: 12px; border-radius: 8px; text-align: center; font-weight: 700; font-size: 13px; cursor: pointer; border-left: 4px solid var(--saffron); text-decoration: none; display: block; }
+    .q-box:nth-child(even) { background: #1b3b5c; border-left-color: #22c55e; }
+    .filter-bar { background: var(--card); padding: 12px; border-radius: 8px; border: 1px solid var(--border); display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 680px) { .filter-bar { grid-template-columns: 1fr; } }
+    .filter-bar input, .filter-bar select { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+    .posts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .post-card { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.15s; }
+    .post-card:hover { transform: translateY(-2px); border-color: #94a3b8; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: #e0f2fe; color: #0369a1; }
+    .tag.st { background: #fef3c7; color: #92400e; }
+    .post-card h3 { font-size: 15.5px; color: var(--navy); margin-bottom: 6px; }
+    .post-card h3 a { color: inherit; text-decoration: none; }
+    .post-card h3 a:hover { color: var(--saffron); text-decoration: underline; }
+    .meta { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+    .card-actions { display: flex; gap: 8px; }
+    .btn-read { flex: 1; text-align: center; background: var(--navy); color: #fff; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 600; }
+    .btn-off { background: #f1f5f9; color: var(--navy); border: 1px solid #cbd5e1; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12.5px; font-weight: 600; }
+    .tools-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin: 24px 0; }
     .tool-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-    .tool-card h3 { font-size: 16px; color: var(--navy); margin-bottom: 10px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
-    .field { margin-bottom: 10px; }
-    .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: #334155; }
-    .field input, .field select { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
-    .btn-primary { background: var(--green); color: #fff; border: none; width: 100%; padding: 11px; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .result-box { margin-top: 10px; padding: 10px; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 6px; font-size: 13px; display: none; }
-    footer { background: #0f172a; color: #94a3b8; padding: 24px 16px; font-size: 13px; text-align: center; margin-top: 24px; }
-    footer p { max-width: 760px; margin: 6px auto; }
+    .tool-card h2 { font-size: 17px; color: var(--navy); margin-bottom: 10px; border-bottom: 2px solid #f1f5f9; padding-bottom: 6px; }
+    .tool-row { margin-bottom: 10px; font-size: 13.5px; }
+    .tool-row label { display: block; font-weight: 600; margin-bottom: 4px; }
+    .tool-row input { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .btn-tool { background: var(--green); color: #fff; border: none; padding: 9px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; width: 100%; }
+    .tool-out { margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--navy); }
+    footer { background: var(--navy); color: #cbd5e1; text-align: center; padding: 18px 12px; font-size: 12.5px; margin-top: 30px; }
   </style>
 </head>
 <body>
+  <div class="top-bar">
+    <span>🇮🇳 BharatNiyukti.in — All India & Rajasthan Govt Jobs, Exam Guides & Tenders</span>
+    <span class="sync-badge" id="syncTime">⚡ Auto-Sync Active</span>
+  </div>
 
-<div class="top-bar">
-  <span>🇮🇳 भारत नियुक्ति एवं निविदा सूचना पोर्टल | All India & Rajasthan Official Updates</span>
-  <span class="sync-badge" id="syncTime">Last Sync: Loading...</span>
-</div>
+  <header>
+    <h1>Bharat<span>Niyukti</span>.in</h1>
+    <p>सरकारी नौकरी, एडमिट कार्ड, रिजल्ट, Cut-Off & Syllabus Guides, GeM निविदा एवं Student Form Tools</p>
+  </header>
 
-<header>
-  <h1>Bharat<span>Niyukti</span>.in</h1>
-  <p>सरकारी नौकरी, परीक्षा परिणाम, एडमिट कार्ड, GeM निविदा एवं निःशुल्क फॉर्म टूल्स</p>
-</header>
+  <nav id="navTabs">
+    <button class="active" data-cat="ALL">All Updates</button>
+    <button data-cat="Latest Govt Jobs">Latest Govt Jobs</button>
+    <button data-cat="Educational & Exam Guides">Educational & Exam Guides</button>
+    <button data-cat="Admit Cards">Admit Cards</button>
+    <button data-cat="Results & Cut-Off">Results & Cut-Off</button>
+    <button data-cat="Govt / GeM Tenders">Govt / GeM Tenders</button>
+    <button data-cat="Apprentice & NCS Jobs">Apprentice & NCS</button>
+  </nav>
 
-<nav id="navTabs">
-  <button class="active" data-cat="ALL">Home (All)</button>
-  <button data-cat="Latest Govt Jobs">Latest Govt Jobs</button>
-  <button data-cat="Results & Cut-Off">Results & Cut-Off</button>
-  <button data-cat="Admit Cards">Admit Cards</button>
-  <button data-cat="Govt / GeM Tenders">Govt / GeM Tenders</button>
-  <button data-cat="Apprentice & NCS Jobs">Apprentice & NCS Jobs</button>
-  <button onclick="document.getElementById('toolsSection').scrollIntoView({behavior:'smooth'})">Form Tools</button>
-</nav>
-
-<div class="ticker-wrap">
-  <div class="ticker-label">LIVE ALERT</div>
-  <div class="ticker-track" id="tickerTrack">Loading latest official notifications...</div>
-</div>
-
-<div class="container">
-  <div class="quick-grid">
-    <div class="q-card" onclick="selectCategory('Latest Govt Jobs')" style="border-left-color:#2563eb;">
-      <h3>Latest Govt Jobs</h3>
-      <p>SSC, UPSC, Railway, RPSC, RSSB</p>
-    </div>
-    <div class="q-card" onclick="selectCategory('Results & Cut-Off')" style="border-left-color:#16a34a;">
-      <h3>Results & Cut-Off</h3>
-      <p>Merit List, Score Card & Answer Key</p>
-    </div>
-    <div class="q-card" onclick="selectCategory('Admit Cards')" style="border-left-color:#d97706;">
-      <h3>Admit Cards</h3>
-      <p>Hall Ticket, Call Letter & Exam City</p>
-    </div>
-    <div class="q-card" onclick="selectCategory('Govt / GeM Tenders')" style="border-left-color:#dc2626;">
-      <h3>Govt & GeM Tenders</h3>
-      <p>eProcurement, NIT & Bid Notices</p>
+  <div class="ticker-wrap">
+    <div class="ticker-label">LIVE UPDATES</div>
+    <div class="ticker-track" id="tickerTrack">
+      <a href="#postsGrid">Loading latest notifications, exam guides & tenders...</a>
     </div>
   </div>
 
-  <div class="filter-box">
-    <input type="text" id="searchInput" placeholder="Search Post, SSC, RPSC, Railway, Tender..." oninput="renderPosts()" />
-    <select id="catSelect" onchange="renderPosts()">
-      <option value="ALL">All Categories</option>
-      <option value="Latest Govt Jobs">Latest Govt Jobs</option>
-      <option value="Results & Cut-Off">Results & Cut-Off</option>
-      <option value="Admit Cards">Admit Cards</option>
-      <option value="Govt / GeM Tenders">Govt / GeM Tenders</option>
-      <option value="Apprentice & NCS Jobs">Apprentice & NCS Jobs</option>
-    </select>
-    <select id="stateSelect" onchange="renderPosts()">
-      <option value="ALL">All India & States</option>
-      <option value="All India (Central)">All India (Central)</option>
-      <option value="Rajasthan">Rajasthan</option>
-    </select>
-    <button class="btn-reset" onclick="resetFilters()">Reset</button>
-  </div>
-
-  <div class="board">
-    <div class="board-head">
-      <h2 id="boardTitle" style="font-size:17px;">All Latest Notifications</h2>
-      <span class="count-pill" id="matchCount">0 Matching Notification(s)</span>
-    </div>
-    <div class="post-list" id="postList">
-      <div class="post-item">Loading live notifications...</div>
-    </div>
-  </div>
-
-  <div class="tools-grid" id="toolsSection">
-    <div class="tool-card">
-      <h3>1. Photo & Signature Resizer (20KB–50KB + Name/DOP)</h3>
-      <div class="field">
-        <label>Select Mode</label>
-        <select id="imgMode">
-          <option value="photo">Passport Photo (200x230 px • 20KB - 50KB)</option>
-          <option value="sign">Signature (140x60 px • 10KB - 20KB)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Upload Image (JPG / PNG)</label>
-        <input type="file" id="imgFile" accept="image/*" />
-      </div>
-      <div class="field">
-        <label>Candidate Name on Photo (Optional)</label>
-        <input type="text" id="imgName" placeholder="e.g. SANDEEP MEENA" />
-      </div>
-      <div class="field">
-        <label>Date of Photo / DOP (Optional)</label>
-        <input type="text" id="imgDop" placeholder="e.g. 09-12-2026" />
-      </div>
-      <button class="btn-primary" onclick="processImage()">Resize & Generate JPG</button>
-      <div class="result-box" id="imgResult"></div>
+  <div class="container">
+    <div class="quick-grid">
+      <a class="q-box" href="#postsGrid" onclick="quickFilter('Educational & Exam Guides')">📚 Syllabus & Cut-Off Guides</a>
+      <a class="q-box" href="#postsGrid" onclick="quickFilter('Latest Govt Jobs')">🏛️ Central & State Jobs</a>
+      <a class="q-box" href="#postsGrid" onclick="quickFilter('Govt / GeM Tenders')">📑 Live GeM / eProcure Tenders</a>
+      <a class="q-box" href="#studentTools">🛠️ Photo Resizer & Age Calc</a>
     </div>
 
-    <div class="tool-card">
-      <h3>2. Sarkari Exam Age Eligibility Calculator</h3>
-      <div class="field">
-        <label>Date of Birth (जन्म तिथि)</label>
-        <input type="date" id="dobInput" />
-      </div>
-      <div class="field">
-        <label>Age Cut-off Date</label>
-        <input type="date" id="cutoffInput" value="2027-01-01" />
-      </div>
-      <div class="field">
-        <label>General Upper Age Limit (Years)</label>
-        <input type="number" id="maxAgeInput" value="30" />
-      </div>
-      <div class="field">
-        <label>Category Relaxation (आयु छूट)</label>
-        <select id="relaxInput">
-          <option value="0">General / UR (0 Years)</option>
-          <option value="3">OBC / EWS (3 Years)</option>
-          <option value="5">SC / ST (5 Years)</option>
-          <option value="10">PwBD (10 Years)</option>
-        </select>
-      </div>
-      <button class="btn-primary" onclick="calcAge()">Check Age Eligibility</button>
-      <div class="result-box" id="ageResult"></div>
+    <div class="filter-bar">
+      <input type="text" id="searchInput" placeholder="Search SSC, RPSC, Railway, Syllabus, Cut-Off, Tender..." />
+      <select id="catSelect">
+        <option value="ALL">All Categories</option>
+        <option value="Latest Govt Jobs">Latest Govt Jobs</option>
+        <option value="Educational & Exam Guides">Educational & Exam Guides</option>
+        <option value="Admit Cards">Admit Cards</option>
+        <option value="Results & Cut-Off">Results & Cut-Off</option>
+        <option value="Govt / GeM Tenders">Govt / GeM Tenders</option>
+        <option value="Apprentice & NCS Jobs">Apprentice & NCS Jobs</option>
+      </select>
+      <select id="stateSelect">
+        <option value="ALL">All India + States</option>
+        <option value="Rajasthan">Rajasthan</option>
+        <option value="All India (Central)">All India (Central)</option>
+      </select>
     </div>
-  </div>
-</div>
 
-<footer>
-  <p><strong>BharatNiyukti.in</strong> — भारत भर की सरकारी भर्तियों, परीक्षा परिणामों, एडमिट कार्ड और GeM निविदाओं का स्वतंत्र सूचना पोर्टल।</p>
-  <p>Disclaimer: आवेदन करने से पहले संबंधित विभाग की आधिकारिक वेबसाइट पर विवरण अवश्य सत्यापित करें।</p>
-</footer>
+    <div class="posts-grid" id="postsGrid"></div>
 
-<script>
-let allPosts = [];
-
-async function loadData() {
-  try {
-    const res = await fetch('data/posts.json?v=' + Date.now());
-    const data = await res.json();
-    allPosts = Array.isArray(data.posts) ? data.posts : [];
-    document.getElementById('syncTime').textContent = 'Last Sync: ' + (data.last_updated || 'Live');
-    renderTicker();
-    renderPosts();
-  } catch (e) {
-    document.getElementById('postList').innerHTML = '<div class="post-item">Unable to load live feed right now. Please refresh.</div>';
-  }
-}
-
-function renderTicker() {
-  const track = document.getElementById('tickerTrack');
-  if (!allPosts.length) return;
-  const top = allPosts.slice(0, 10);
-  const html = top.map(p => `<a href="${p.link}" target="_blank" rel="noopener">★ ${p.title} (${p.org || p.state || 'Official'})</a>`).join('');
-  track.innerHTML = html + html;
-}
-
-function selectCategory(cat) {
-  document.getElementById('catSelect').value = cat;
-  document.querySelectorAll('#navTabs button[data-cat]').forEach(b => {
-    b.classList.toggle('active', b.dataset.cat === cat);
-  });
-  renderPosts();
-}
-
-document.querySelectorAll('#navTabs button[data-cat]').forEach(btn => {
-  btn.addEventListener('click', () => selectCategory(btn.dataset.cat));
-});
-
-function resetFilters() {
-  document.getElementById('searchInput').value = '';
-  document.getElementById('stateSelect').value = 'ALL';
-  selectCategory('ALL');
-}
-
-function renderPosts() {
-  const q = document.getElementById('searchInput').value.toLowerCase().trim();
-  const cat = document.getElementById('catSelect').value;
-  const st = document.getElementById('stateSelect').value;
-
-  document.getElementById('boardTitle').textContent = cat === 'ALL' ? 'All Latest Notifications' : cat;
-
-  const filtered = allPosts.filter(p => {
-    const matchCat = cat === 'ALL' || p.category === cat;
-    const matchState = st === 'ALL' || p.state === st;
-    const hay = `${p.title} ${p.org || ''} ${p.state || ''} ${p.category || ''}`.toLowerCase();
-    const matchQ = !q || hay.includes(q);
-    return matchCat && matchState && matchQ;
-  });
-
-  document.getElementById('matchCount').textContent = `Showing ${filtered.length} Matching Notification(s)`;
-  const list = document.getElementById('postList');
-
-  if (!filtered.length) {
-    list.innerHTML = '<div class="post-item">No matching records found. Try clicking Reset.</div>';
-    return;
-  }
-
-  list.innerHTML = filtered.map(p => `
-    <div class="post-item">
-      <div style="flex:1; min-width:240px;">
-        <div class="post-meta">
-          <span class="badge-cat">${p.category || 'Notification'}</span>
-          <span class="badge-state">${p.state || 'All India'}</span>
-          <span class="badge-date">📅 ${p.date || ''} • Status: ${p.last_date || 'Active'}</span>
+    <div class="tools-section" id="studentTools">
+      <div class="tool-card">
+        <h2>📷 Exam Form Photo Resizer (20KB–50KB + Name/DOP)</h2>
+        <div class="tool-row">
+          <label>Select Photo:</label>
+          <input type="file" id="photoInput" accept="image/*" />
         </div>
-        <a class="post-title" href="${p.link}" target="_blank" rel="noopener">${p.title}</a>
-        <div class="post-org">Authority / Dept: <strong>${p.org || 'Official Department'}</strong></div>
+        <div class="tool-row">
+          <label>Candidate Name (Optional):</label>
+          <input type="text" id="photoName" placeholder="e.g. SANDEEP MEENA" />
+        </div>
+        <div class="tool-row">
+          <label>Date of Photo (DOP - Optional):</label>
+          <input type="text" id="photoDop" placeholder="e.g. 09-12-2026" />
+        </div>
+        <button class="btn-tool" onclick="resizePhoto()">Compress & Download Form Photo</button>
+        <div class="tool-out" id="photoStatus"></div>
       </div>
-      <a class="btn-view" href="${p.link}" target="_blank" rel="noopener">View Details →</a>
+
+      <div class="tool-card">
+        <h2>🎂 Government Exam Age Calculator</h2>
+        <div class="tool-row">
+          <label>Date of Birth (DOB):</label>
+          <input type="date" id="dobInput" />
+        </div>
+        <div class="tool-row">
+          <label>Age As On Date (Notification Cut-Off):</label>
+          <input type="date" id="asOnInput" />
+        </div>
+        <button class="btn-tool" onclick="calcAge()">Calculate Exact Age</button>
+        <div class="tool-out" id="ageResult"></div>
+      </div>
     </div>
-  `).join('');
-}
+  </div>
 
-function calcAge() {
-  const dobVal = document.getElementById('dobInput').value;
-  const cutVal = document.getElementById('cutoffInput').value;
-  const maxAge = parseInt(document.getElementById('maxAgeInput').value || '30', 10);
-  const relax = parseInt(document.getElementById('relaxInput').value || '0', 10);
-  const box = document.getElementById('ageResult');
-  if (!dobVal || !cutVal) { box.style.display = 'block'; box.innerHTML = 'Please select Date of Birth.'; return; }
-  const dob = new Date(dobVal), cut = new Date(cutVal);
-  let years = cut.getFullYear() - dob.getFullYear();
-  let months = cut.getMonth() - dob.getMonth();
-  let days = cut.getDate() - dob.getDate();
-  if (days < 0) { months--; days += 30; }
-  if (months < 0) { years--; months += 12; }
-  const allowed = maxAge + relax;
-  const eligible = years < allowed || (years === allowed && months === 0 && days === 0);
-  box.style.display = 'block';
-  box.innerHTML = `<strong>Exact Age:</strong> ${years} Years, ${months} Months, ${days} Days<br><strong>Max Allowed:</strong> ${allowed} Years → <span style="color:${eligible ? '#16a34a' : '#dc2626'}; font-weight:700;">${eligible ? 'ELIGIBLE ✅' : 'OVERAGE ❌'}</span>`;
-}
+  <footer>
+    © 2026 BharatNiyukti.in | Independent Educational, Recruitment & Tender Information Portal. Always verify details on official government websites.
+  </footer>
 
-function processImage() {
-  const file = document.getElementById('imgFile').files[0];
-  const box = document.getElementById('imgResult');
-  if (!file) { box.style.display = 'block'; box.innerHTML = 'Please choose a photo or signature file first.'; return; }
-  const mode = document.getElementById('imgMode').value;
-  const name = document.getElementById('imgName').value.trim().toUpperCase();
-  const dop = document.getElementById('imgDop').value.trim();
-  const w = mode === 'photo' ? 200 : 140;
-  const h = mode === 'photo' ? 230 : 60;
-  const reader = new FileReader();
-  reader.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = w; canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
-      const stripH = (mode === 'photo' && (name || dop)) ? 34 : 0;
-      ctx.drawImage(img, 0, 0, w, h - stripH);
-      if (stripH) {
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, h - stripH, w, stripH);
-        ctx.fillStyle = '#000000'; ctx.font = 'bold 11px Arial'; ctx.textAlign = 'center';
-        if (name) ctx.fillText(name, w / 2, h - 19);
-        if (dop) ctx.fillText('DOP: ' + dop, w / 2, h - 5);
+  <script>
+    let allPosts = [];
+    let activeCat = 'ALL';
+
+    document.getElementById('asOnInput').valueAsDate = new Date();
+
+    async function loadPosts() {
+      try {
+        const res = await fetch('data/posts.json?v=' + Date.now());
+        const data = await res.json();
+        allPosts = data.posts || [];
+        if (data.last_updated) {
+          document.getElementById('syncTime').textContent = '⚡ Updated: ' + data.last_updated;
+        }
+        renderTicker();
+        renderPosts();
+      } catch (e) {
+        document.getElementById('postsGrid').innerHTML = '<p>Updating latest posts... Please refresh in 1 minute.</p>';
       }
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
-      const kb = Math.round((dataUrl.length * 3 / 4) / 1024);
-      box.style.display = 'block';
-      box.innerHTML = `Ready (${w}x${h} px • ~${kb} KB): <a href="${dataUrl}" download="bharatniyukti_${mode}.jpg" style="font-weight:700; color:#0369a1;">Download JPG ⬇️</a>`;
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
+    }
 
-loadData();
-</script>
+    function renderTicker() {
+      const top = allPosts.slice(0, 8);
+      if (!top.length) return;
+      const html = top.map(p => `<a href="${p.link}">🔸 [${p.category}] ${p.title}</a>`).join('');
+      document.getElementById('tickerTrack').innerHTML = html + html;
+    }
+
+    function renderPosts() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const st = document.getElementById('stateSelect').value;
+      const filtered = allPosts.filter(p => {
+        const matchCat = activeCat === 'ALL' || p.category === activeCat;
+        const matchState = st === 'ALL' || p.state === st;
+        const matchQ = !q || (p.title + ' ' + p.org + ' ' + p.category + ' ' + p.state).toLowerCase().includes(q);
+        return matchCat && matchState && matchQ;
+      });
+
+      const grid = document.getElementById('postsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="post-card"><p>No matching posts found. Try clearing filters.</p></div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="post-card">
+          <div>
+            <div class="tags">
+              <span class="tag">${p.category}</span>
+              <span class="tag st">${p.state}</span>
+            </div>
+            <h3><a href="${p.link}">${p.title}</a></h3>
+            <div class="meta">🏛️ ${p.org} &nbsp;|&nbsp; 📅 ${p.date}</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-read" href="${p.link}">Read Full Article →</a>
+            ${p.official_link ? `<a class="btn-off" href="${p.official_link}" target="_blank" rel="noopener">Official ↗</a>` : ''}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function quickFilter(cat) {
+      activeCat = cat;
+      document.getElementById('catSelect').value = cat;
+      document.querySelectorAll('#navTabs button').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+      renderPosts();
+    }
+
+    document.querySelectorAll('#navTabs button').forEach(btn => {
+      btn.addEventListener('click', () => quickFilter(btn.dataset.cat));
+    });
+    document.getElementById('catSelect').addEventListener('change', e => quickFilter(e.target.value));
+    document.getElementById('stateSelect').addEventListener('change', renderPosts);
+    document.getElementById('searchInput').addEventListener('input', renderPosts);
+
+    function resizePhoto() {
+      const file = document.getElementById('photoInput').files[0];
+      if (!file) return alert('Please select a photo first.');
+      const name = document.getElementById('photoName').value.trim();
+      const dop = document.getElementById('photoDop').value.trim();
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 280;
+        canvas.height = (name || dop) ? 360 : 320;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, 280, 320);
+        if (name || dop) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 315, 280, 45);
+          ctx.fillStyle = '#000000';
+          ctx.font = 'bold 13px sans-serif';
+          ctx.textAlign = 'center';
+          if (name) ctx.fillText(name, 140, 333);
+          if (dop) ctx.fillText('DOP: ' + dop, 140, 351);
+        }
+        canvas.toBlob(blob => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'BharatNiyukti_Form_Photo.jpg';
+          a.click();
+          document.getElementById('photoStatus').textContent = '✅ Ready! Size: ' + Math.round(blob.size / 1024) + ' KB';
+        }, 'image/jpeg', 0.72);
+      };
+      img.src = URL.createObjectURL(file);
+    }
+
+    function calcAge() {
+      const dobVal = document.getElementById('dobInput').value;
+      const asOnVal = document.getElementById('asOnInput').value;
+      if (!dobVal || !asOnVal) return alert('Select both dates.');
+      const dob = new Date(dobVal);
+      const asOn = new Date(asOnVal);
+      let years = asOn.getFullYear() - dob.getFullYear();
+      let months = asOn.getMonth() - dob.getMonth();
+      let days = asOn.getDate() - dob.getDate();
+      if (days < 0) { months--; days += 30; }
+      if (months < 0) { years--; months += 12; }
+      document.getElementById('ageResult').textContent = `✅ Exact Age: ${years} Years, ${months} Months, ${days} Days`;
+    }
+
+    loadPosts();
+  </script>
 </body>
 </html>
