@@ -1,22 +1,35 @@
 name: Auto-Update BharatNiyukti Portal
+
 on:
-  workflow_dispatch:
   schedule:
-    - cron: '0 */2 * * *'
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
-  update-portal:
+  update-data:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python bot.py
-      - run: |
-          git config user.name "BharatNiyukti Bot"
-          git config user.email "bot@bharatniyukti.in"
-          git add data/posts.json sitemap.xml
-          git diff --staged --quiet || git commit -m "Update live data"
+
+      - name: Run Multi-Key Original Content Bot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+        run: python bot.py
+
+      - name: Commit and push generated posts
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "BharatNiyukti Bot"
+          git add data/posts.json sitemap.xml posts/
+          git diff --quiet && git diff --staged --quiet || git commit -m "Auto-publish original SEO posts"
           git push
