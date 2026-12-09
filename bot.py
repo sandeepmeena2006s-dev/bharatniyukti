@@ -14,12 +14,18 @@ today_str = now_ist.strftime("%d %b %Y")
 iso_date = now_ist.strftime("%Y-%m-%d")
 sync_time = now_ist.strftime("%Y-%m-%d %H:%M IST")
 
-API_KEYS = [k for k in [
+GROQ_KEYS = [k for k in [
+    os.environ.get("GEMINI_API_KEY_3", "").strip(),
+    os.environ.get("GEMINI_API_KEY_4", "").strip(),
+    os.environ.get("GEMINI_API_KEY_5", "").strip()
+] if k]
+
+GEMINI_KEYS = [k for k in [
     os.environ.get("GEMINI_API_KEY", "").strip(),
     os.environ.get("GEMINI_API_KEY_2", "").strip()
 ] if k]
 
-MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
 
 os.makedirs("posts", exist_ok=True)
 os.makedirs("data", exist_ok=True)
@@ -78,7 +84,7 @@ def get_official_portal(title, category):
     if 'scholarship' in t or 'nsp' in t:
         return "https://scholarships.gov.in/"
     if 'gem' in t or 'tender' in category.lower() or 'eprocure' in t:
-        return "https://bidplus.gem.gov.in/all-bids"
+        return "https://gem.gov.in/"
     if 'apprentice' in t or 'ncs' in t:
         return "https://www.apprenticeshipindia.gov.in/"
     return "https://www.ncs.gov.in/"
@@ -92,28 +98,47 @@ def needs_generation(page_path):
         if (
             "agle hourly update mein" in content
             or "Key Highlights & Eligibility Overview" in content
-            or len(content) < 2600
+            or len(content) < 3200
         ):
             return True
     except Exception:
         return True
     return False
 
-def call_gemini_resilient(prompt):
-    for key in API_KEYS:
-        for model in MODELS:
+def call_ai_resilient(prompt):
+    for g_key in GROQ_KEYS:
+        url = "https://api.groq.com/openai/v1/chat/completions"
+        payload = json.dumps({
+            "model": "llama-3.3-70b-versatile",
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.6,
+            "max_tokens": 1500
+        }).encode("utf-8")
+        req = urllib.request.Request(url, data=payload, headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {g_key}",
+            "User-Agent": "BharatNiyuktiBot/1.0"
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                time.sleep(2)
+                return data["choices"][0]["message"]["content"]
+        except Exception as e:
+            print("Groq key fallback:", e)
+
+    for key in GEMINI_KEYS:
+        for model in GEMINI_MODELS:
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
             payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
             req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
             try:
                 with urllib.request.urlopen(req, timeout=25) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
-                    text = data["candidates"][0]["content"]["parts"][0]["text"]
-                    time.sleep(4)
-                    return text
+                    time.sleep(3)
+                    return data["candidates"][0]["content"]["parts"][0]["text"]
             except Exception as e:
-                print(f"Fallback ({model}):", e)
-                time.sleep(1)
+                print(f"Gemini ({model}) fallback:", e)
     return None
 
 def sanitize_ai_html(raw_text):
@@ -121,44 +146,45 @@ def sanitize_ai_html(raw_text):
     clean = re.sub(r'</?(html|head|body|script|style)[^>]*>', '', clean, flags=re.IGNORECASE)
     return clean.strip()
 
-def generate_smart_article(title, org, category, state):
-    if "Tender" in category:
-        focus = "Write a practical guide in Hinglish/Hindi for contractors & MSMEs covering: 1. Tender Overview, 2. Eligibility & Documents (GST, PAN, Udyam), 3. GeM/CPPP Bidding & EMD Rules, 4. Compliance Tips."
-    elif "Educational" in category:
-        focus = "Write an educational & exam guide in Hinglish/Hindi covering: 1. Topic Overview, 2. Detailed Syllabus / Study Notes / Key Facts, 3. Expected Safe Score / Trends (label projections clearly), 4. Preparation Tips."
-    elif "Admit Card" in category:
-        focus = "Write a crisp exam update in Hinglish/Hindi covering: 1. Exam & Hall Ticket Update, 2. Download Steps, 3. Details to Check, 4. Exam-Day Rules."
-    elif "Results" in category:
-        focus = "Write a clear result update in Hinglish/Hindi covering: 1. Result Overview, 2. Steps to Check Score Card, 3. Cut-Off & Normalization Factors, 4. Next Selection Stage."
-    else:
-        focus = "Write an original recruitment & career post in Hinglish/Hindi covering: 1. Notification Overview, 2. Qualification & Age Limit (OBC 3 yr / SC-ST 5 yr relaxation note), 3. Selection Process & Syllabus, 4. Step-by-Step Online Apply Process."
-
-    prompt = f"""You are a senior editor for BharatNiyukti.in.
-{focus}
-Title: {title} | Authority: {org} | Category: {category} | State: {state}
-Rules:
-- Start directly with an intro <p> and <h2> sections (do NOT repeat the H1 title).
-- Output ONLY clean HTML tags (<h2>, <h3>, <p>, <ul>, <li>, <table>, <tr>, <th>, <td>, <strong>).
-- Never invent fake exact fees or dates; write 'Check Official Notification' where exact figures vary.
-- Write 400-600 words, 100% original and helpful."""
-
-    text = call_gemini_resilient(prompt)
-    if text:
-        return sanitize_ai_html(text)
-
+def build_rich_category_fallback(title, org, category, state):
+    s_title = html.escape(title)
+    s_org = html.escape(org)
+    s_state = html.escape(state)
     return f"""
-    <p><strong>{html.escape(org)}</strong> ke antargat <strong>{html.escape(category)}</strong> ({html.escape(state)}) se judi mahatvapurna jaankari yahan di gayi hai.</p>
-    <h2>Key Highlights & Eligibility Overview</h2>
+    <p><strong>{s_org}</strong> dwara jaari <strong>{s_title}</strong> ({s_state}) se judi poori jaankari aur official portal link yahan diya gaya hai.</p>
+    <h2>1. Official Overview & Key Details</h2>
+    <table>
+      <tr><th>Parameter</th><th>Information</th></tr>
+      <tr><td>Authority / Board</td><td>{s_org}</td></tr>
+      <tr><td>Category & Region</td><td>{html.escape(category)} — {s_state}</td></tr>
+      <tr><td>Mode</td><td>Online via Official Government Portal</td></tr>
+    </table>
+    <h2>2. Important Instructions</h2>
     <ul>
-      <li><strong>Conducting Authority:</strong> {html.escape(org)}</li>
-      <li><strong>Category & Region:</strong> {html.escape(category)} — {html.escape(state)}</li>
-      <li><strong>Age Relaxation:</strong> Sarkari niyamon ke anusaar OBC (3 varsh) aur SC/ST (5 varsh) ko aayu seema mein chhoot lagu hoti hai.</li>
-    </ul>
-    <h2>Step-by-Step Online Process</h2>
-    <ul>
-      <li>Niche diye gaye <strong>Visit Official Portal</strong> button par click karke adhikarik website kholein aur official notification check karein.</li>
+      <li>Niche diye gaye <strong>Visit Official Portal</strong> button par click karke official notification PDF aur latest update zaroor check karein.</li>
     </ul>
     """
+
+def generate_smart_article(title, org, category, state):
+    prompt = f"""You are a senior editor for BharatNiyukti.in (India's Govt Jobs, Competitive Exams, Education & GeM Tenders portal).
+Write a detailed, comprehensive, 500-700 word HTML article in clean Hinglish/Hindi for:
+Title: {title}
+Authority: {org}
+Category: {category}
+Region: {state}
+
+Rules:
+- Start directly with an engaging intro <p> and <h2> sections (do NOT repeat the H1 title).
+- Include at least one structured HTML <table> and detailed bulleted <ul> lists.
+- Tailor strictly to the category (if Tender, write about GeM/CPPP bidding, EMD & MSME documents; if Exam Guide, write syllabus, cut-off trends & preparation strategy; if Job, write qualification, age limit & apply steps).
+- Output ONLY clean HTML tags (<h2>, <h3>, <p>, <ul>, <li>, <table>, <tr>, <th>, <td>, <strong>).
+- Never invent fake exact fees or dates; write 'Check Official Notification' where exact figures vary."""
+
+    text = call_ai_resilient(prompt)
+    if text and len(text) > 500:
+        return sanitize_ai_html(text)
+
+    return build_rich_category_fallback(title, org, category, state)
 
 def build_html_page(post, body_html, official_url):
     safe_title = html.escape(post['title'], quote=True)
@@ -228,7 +254,6 @@ final_posts = []
 seen_links = set()
 ai_calls = 0
 
-# 1. Diverse Evergreen Guides (Always active)
 for dg in DIVERSE_GUIDES:
     title = dg["title"]
     slug = make_slug(title)
@@ -250,16 +275,15 @@ for dg in DIVERSE_GUIDES:
         "official_link": official_url
     }
     if needs_generation(page_path):
-        if ai_calls < 5:
+        if ai_calls < 15:
             html_body = generate_smart_article(title, dg["org"], dg["cat"], dg["state"])
             ai_calls += 1
         else:
-            html_body = f"<p><strong>{html.escape(dg['org'])}</strong> ke is vishay par poori jaankari agle hourly update mein AI dwara publish hogi.</p>"
+            html_body = build_rich_category_fallback(title, dg["org"], dg["cat"], dg["state"])
         with open(page_path, "w", encoding="utf-8") as pf:
             pf.write(build_html_page(post_obj, html_body, official_url))
     final_posts.append(post_obj)
 
-# 2. Live RSS Feeds
 for cat, state, url in FEEDS:
     try:
         req = urllib.request.Request(url, headers={
@@ -308,45 +332,4 @@ for cat, state, url in FEEDS:
                 "official_link": official_url
             }
 
-            if needs_generation(page_path):
-                if ai_calls < 5:
-                    html_body = generate_smart_article(title, org, c, st)
-                    ai_calls += 1
-                else:
-                    html_body = f"<p><strong>{html.escape(org)}</strong> dwara jaari {html.escape(c)} update ka poora vivaran agle hourly update mein AI dwara publish hoga.</p>"
-                with open(page_path, "w", encoding="utf-8") as pf:
-                    pf.write(build_html_page(post_obj, html_body, official_url))
-
-            final_posts.append(post_obj)
-    except Exception as e:
-        print("Feed skip:", e)
-
-# 3. Merge active posts from last 30 calendar days
-for old_p in existing_posts:
-    link = old_p.get("link", "")
-    if link and link not in seen_links and os.path.exists(link):
-        c_date = old_p.get("created_at", iso_date)
-        if get_age_days(c_date) <= 30:
-            old_p["created_at"] = c_date
-            seen_links.add(link)
-            final_posts.append(old_p)
-
-# 4. Exact 30-Calendar-Day Cleanup
-for fname in os.listdir("posts"):
-    fpath = os.path.join("posts", fname)
-    rel_path = f"posts/{fname}"
-    if rel_path not in seen_links and os.path.isfile(fpath):
-        os.remove(fpath)
-
-with open("data/posts.json", "w", encoding="utf-8") as f:
-    json.dump({"last_updated": sync_time, "total_posts": len(final_posts), "posts": final_posts}, f, ensure_ascii=False, indent=2)
-
-sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-sitemap.append(f'  <url><loc>https://bharatniyukti.pages.dev/</loc><lastmod>{iso_date}</lastmod><priority>1.0</priority></url>')
-for p in final_posts:
-    sitemap.append(f'  <url><loc>https://bharatniyukti.pages.dev/{p["link"]}</loc><lastmod>{iso_date}</lastmod><priority>0.85</priority></url>')
-sitemap.append('</urlset>')
-with open("sitemap.xml", "w", encoding="utf-8") as f:
-    f.write("\n".join(sitemap))
-
-print(f"Published {len(final_posts)} active pages ({ai_calls} fresh AI articles generated).")
+            if needs_generation(page_
