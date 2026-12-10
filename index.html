@@ -102,9 +102,9 @@
       </a>
       <nav class="nav-links">
         <a onclick="resetView()" class="active">Home</a>
-        <a onclick="filterCategory('Latest Jobs')">Latest Jobs</a>
-        <a onclick="filterCategory('Admit Cards')">Admit Card</a>
-        <a onclick="filterCategory('Results')">Results</a>
+        <a onclick="filterJobs()">Latest Jobs</a>
+        <a onclick="filterAdmit()">Admit Card</a>
+        <a onclick="filterResult()">Results</a>
         <a onclick="filterCategory('Educational & Exam Guides')">Exam Guides</a>
         <a onclick="filterCategory('Government Tenders (GeM/CPPP)')">GeM Tenders</a>
         <a onclick="filterState('Rajasthan')">Rajasthan</a>
@@ -113,9 +113,9 @@
     </div>
     <div id="mNav" class="mobile-nav">
       <a onclick="resetView()">🏠 Home</a>
-      <a onclick="filterCategory('Latest Jobs')">💼 Latest Jobs</a>
-      <a onclick="filterCategory('Admit Cards')">🎫 Admit Card</a>
-      <a onclick="filterCategory('Results')">📊 Results</a>
+      <a onclick="filterJobs()">💼 Latest Jobs</a>
+      <a onclick="filterAdmit()">🎫 Admit Card</a>
+      <a onclick="filterResult()">📊 Results</a>
       <a onclick="filterCategory('Educational & Exam Guides')">📚 Exam Guides</a>
       <a onclick="filterCategory('Government Tenders (GeM/CPPP)')">📑 GeM Tenders</a>
       <a onclick="filterState('Rajasthan')">🏰 Rajasthan</a>
@@ -144,7 +144,6 @@
       </div>
     </section>
 
-    <!-- Filtered / Search View -->
     <section id="searchResultsBox" class="search-results-wrap">
       <div class="sr-header">
         <h2 id="srTitle" style="font-size:17px; color:var(--navy);">Filtered Results</h2>
@@ -153,44 +152,37 @@
       <ul class="box-list" id="srList"></ul>
     </section>
 
-    <!-- Main 6-Box Classic Sarkari Grid -->
     <section id="mainGrid" class="sarkari-grid">
-      <!-- Box 1: Latest Jobs -->
       <div class="box">
         <div class="box-head head-jobs"><span>💼 Latest Govt Jobs</span><span class="badge-cnt" id="cnt-jobs">0</span></div>
         <ul class="box-list" id="list-jobs"><li>Loading...</li></ul>
-        <div class="box-foot"><button onclick="filterCategory('Latest Jobs')">View All Jobs →</button></div>
+        <div class="box-foot"><button onclick="filterJobs()">View All Jobs →</button></div>
       </div>
 
-      <!-- Box 2: Admit Cards -->
       <div class="box">
         <div class="box-head head-admit"><span>🎫 Admit Cards</span><span class="badge-cnt" id="cnt-admit">0</span></div>
         <ul class="box-list" id="list-admit"><li>Loading...</li></ul>
-        <div class="box-foot"><button onclick="filterCategory('Admit Cards')">View All Admit Cards →</button></div>
+        <div class="box-foot"><button onclick="filterAdmit()">View All Admit Cards →</button></div>
       </div>
 
-      <!-- Box 3: Results -->
       <div class="box">
         <div class="box-head head-result"><span>📊 Exam Results</span><span class="badge-cnt" id="cnt-result">0</span></div>
         <ul class="box-list" id="list-result"><li>Loading...</li></ul>
-        <div class="box-foot"><button onclick="filterCategory('Results')">View All Results →</button></div>
+        <div class="box-foot"><button onclick="filterResult()">View All Results →</button></div>
       </div>
 
-      <!-- Box 4: Rajasthan Special -->
       <div class="box">
         <div class="box-head head-raj"><span>🏰 Rajasthan Bharti &amp; Exams</span><span class="badge-cnt" id="cnt-raj">0</span></div>
         <ul class="box-list" id="list-raj"><li>Loading...</li></ul>
         <div class="box-foot"><button onclick="filterState('Rajasthan')">View All Rajasthan →</button></div>
       </div>
 
-      <!-- Box 5: Exam & Syllabus Guides -->
       <div class="box">
         <div class="box-head head-guides"><span>📚 Syllabus &amp; Exam Guides</span><span class="badge-cnt" id="cnt-guides">0</span></div>
         <ul class="box-list" id="list-guides"><li>Loading...</li></ul>
         <div class="box-foot"><button onclick="filterCategory('Educational & Exam Guides')">View All Guides →</button></div>
       </div>
 
-      <!-- Box 6: GeM & Govt Tenders -->
       <div class="box">
         <div class="box-head head-tender"><span>📑 GeM &amp; Govt Tenders</span><span class="badge-cnt" id="cnt-tender">0</span></div>
         <ul class="box-list" id="list-tender"><li>Loading...</li></ul>
@@ -255,6 +247,27 @@
       document.getElementById('mainGrid').style.display = 'grid';
     }
 
+    function isJob(p) {
+      const c = (p.category || '').toLowerCase();
+      return c.includes('job') || c.includes('bharti') || c.includes('recruit');
+    }
+
+    function isAdmit(p) {
+      const c = (p.category || '').toLowerCase();
+      const t = (p.title || '').toLowerCase();
+      return c.includes('admit') || c.includes('hall ticket') || t.includes('admit card');
+    }
+
+    function isResult(p) {
+      const c = (p.category || '').toLowerCase();
+      const t = (p.title || '').toLowerCase();
+      return c.includes('result') || c.includes('merit') || t.includes('result');
+    }
+
+    function filterJobs() { showFiltered('Latest Govt Jobs', ALL_POSTS.filter(isJob)); }
+    function filterAdmit() { showFiltered('Admit Cards', ALL_POSTS.filter(isAdmit)); }
+    function filterResult() { showFiltered('Exam Results', ALL_POSTS.filter(isResult)); }
+
     function filterCategory(cat) {
       const items = ALL_POSTS.filter(p => (p.category || '').toLowerCase() === cat.toLowerCase());
       showFiltered(cat, items);
@@ -290,9 +303,9 @@
           const top = ALL_POSTS[0];
           document.getElementById('tickerBar').innerHTML = `🔥 Latest: <a href="${top.link}">${top.title}</a> &nbsp;|&nbsp; ⏱️ Updated: ${data.last_updated || 'Today'}`;
         }
-        fillBox('list-jobs', 'cnt-jobs', ALL_POSTS.filter(p => p.category === 'Latest Jobs'));
-        fillBox('list-admit', 'cnt-admit', ALL_POSTS.filter(p => p.category === 'Admit Cards'));
-        fillBox('list-result', 'cnt-result', ALL_POSTS.filter(p => p.category === 'Results'));
+        fillBox('list-jobs', 'cnt-jobs', ALL_POSTS.filter(isJob));
+        fillBox('list-admit', 'cnt-admit', ALL_POSTS.filter(isAdmit));
+        fillBox('list-result', 'cnt-result', ALL_POSTS.filter(isResult));
         fillBox('list-raj', 'cnt-raj', ALL_POSTS.filter(p => (p.state || '').toLowerCase().includes('rajasthan') || (p.title || '').toLowerCase().includes('rajasthan') || (p.title || '').toLowerCase().includes('rpsc')));
         fillBox('list-guides', 'cnt-guides', ALL_POSTS.filter(p => p.category === 'Educational & Exam Guides'));
         fillBox('list-tender', 'cnt-tender', ALL_POSTS.filter(p => (p.category || '').includes('Tender')));
