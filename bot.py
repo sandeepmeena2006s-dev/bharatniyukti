@@ -751,10 +751,10 @@ for cat, state, feed_url in FEEDS:
 for t, c, s, o, portal in GUIDES:
     handle_post(t, o, c, s, "Reference Guide", is_rss=False, explicit_portal=portal)
 
-# === 4. SEO FALLBACK ONLY WHEN new_rss_published < 2 ===
+# === 4. SEO FALLBACK: ALWAYS PUBLISH 1 FRESH SEO GUIDE WHEN NO NEW RSS JOB IS PUBLISHED ===
 seo_published = 0
-if new_rss_published < 2:
-    needed_seo = 2 - new_rss_published
+if new_rss_published == 0:
+    needed_seo = 1
     for t, c, s, o, portal in SEO_TOPIC_BANK:
         if seo_published >= needed_seo:
             break
