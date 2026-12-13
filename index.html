@@ -107,7 +107,7 @@
         <a onclick="filterAdmit()">Admit Card</a>
         <a onclick="filterResult()">Results</a>
         <a onclick="filterCategory('Educational & Exam Guides')">Exam Guides</a>
-        <a onclick="filterCategory('Government Tenders (GeM/CPPP)')">GeM Tenders</a>
+        <a onclick="filterCategory('Govt / GeM Tenders')">GeM Tenders</a>
         <a onclick="filterState('Rajasthan')">Rajasthan</a>
       </nav>
       <button class="menu-btn" onclick="document.getElementById('mNav').classList.toggle('open')">☰</button>
@@ -118,7 +118,7 @@
       <a onclick="filterAdmit()">🎫 Admit Card</a>
       <a onclick="filterResult()">📊 Results</a>
       <a onclick="filterCategory('Educational & Exam Guides')">📚 Exam Guides</a>
-      <a onclick="filterCategory('Government Tenders (GeM/CPPP)')">📑 GeM Tenders</a>
+      <a onclick="filterCategory('Govt / GeM Tenders')">📑 GeM Tenders</a>
       <a onclick="filterState('Rajasthan')">🏰 Rajasthan</a>
     </div>
     <div class="tricolor"><span></span><span></span><span></span></div>
@@ -187,7 +187,7 @@
       <div class="box">
         <div class="box-head head-tender"><span>📑 GeM &amp; Govt Tenders</span><span class="badge-cnt" id="cnt-tender">0</span></div>
         <ul class="box-list" id="list-tender"><li>Loading...</li></ul>
-        <div class="box-foot"><button onclick="filterCategory('Government Tenders (GeM/CPPP)')">View All Tenders →</button></div>
+        <div class="box-foot"><button onclick="filterCategory('Govt / GeM Tenders')">View All Tenders →</button></div>
       </div>
     </section>
   </main>
@@ -206,14 +206,28 @@
   <script>
     let ALL_POSTS = [];
 
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function safePostLink(value) {
+      const link = String(value == null ? '' : value);
+      return /^posts\/[a-zA-Z0-9_.%/-]+\.html$/.test(link) ? link : 'index.html';
+    }
+
     function renderItem(p, idx) {
       const isNew = idx < 3 ? '<span class="tag-new">NEW</span>' : '';
       return `<li>
-        <a href="${p.link}">${p.title}</a>
+        <a href="${escapeHtml(safePostLink(p.link))}">${escapeHtml(p.title)}</a>
         <div class="meta-row">
           ${isNew}
-          <span class="tag-st">${p.state || 'All India'}</span>
-          <span>📅 ${p.date || ''}</span>
+          <span class="tag-st">${escapeHtml(p.state || 'All India')}</span>
+          <span>📅 ${escapeHtml(p.date || '')}</span>
         </div>
       </li>`;
     }
@@ -302,7 +316,7 @@
         ALL_POSTS = data.posts || [];
         if (ALL_POSTS.length) {
           const top = ALL_POSTS[0];
-          document.getElementById('tickerBar').innerHTML = `🔥 Latest: <a href="${top.link}">${top.title}</a> &nbsp;|&nbsp; ⏱️ Updated: ${data.last_updated || 'Today'}`;
+          document.getElementById('tickerBar').innerHTML = `🔥 Latest: <a href="${escapeHtml(safePostLink(top.link))}">${escapeHtml(top.title)}</a> &nbsp;|&nbsp; ⏱️ Updated: ${escapeHtml(data.last_updated || 'Today')}`;
         }
         fillBox('list-jobs', 'cnt-jobs', ALL_POSTS.filter(isJob));
         fillBox('list-admit', 'cnt-admit', ALL_POSTS.filter(isAdmit));

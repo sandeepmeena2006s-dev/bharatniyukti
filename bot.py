@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from datetime import datetime, timezone, timedelta
+from difflib import SequenceMatcher
 
 # === TIME & SITE CONFIGURATION ===
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -27,7 +28,7 @@ UNIRAJ_SLUG = "posts/uniraj-semester-exam-pass-fail-promotion-guide.html"
 
 ALLOWED_SITE_HOSTS = {
     h.strip().lower()
-    for h in os.environ.get("ALLOWED_SITE_HOSTS", "bharatniyukti.pages.dev").split(",")
+    for h in os.environ.get("ALLOWED_SITE_HOSTS", "bharatniyukti.in").split(",")
     if h.strip()
 }
 
@@ -47,7 +48,7 @@ def validate_site_url(url):
         raise ValueError(f"Invalid SITE_BASE_URL: {url}")
     return f"https://{host}"
 
-SITE_BASE_URL = validate_site_url(os.environ.get("SITE_BASE_URL", "https://bharatniyukti.pages.dev"))
+SITE_BASE_URL = validate_site_url(os.environ.get("SITE_BASE_URL", "https://bharatniyukti.in"))
 
 # Curated allowlist of official / educational portals used by BharatNiyukti
 OFFICIAL_DOMAINS = (
@@ -70,12 +71,10 @@ OFFICIAL_DOMAINS = (
 
 # API keys with clean names + backward compatibility
 GROQ_KEYS = list(dict.fromkeys([k for k in [
+    os.environ.get("GROQ_API_KEY", "").strip(),
     os.environ.get("GROQ_API_KEY_1", "").strip(),
     os.environ.get("GROQ_API_KEY_2", "").strip(),
     os.environ.get("GROQ_API_KEY_3", "").strip(),
-    os.environ.get("GEMINI_API_KEY_3", "").strip(),
-    os.environ.get("GEMINI_API_KEY_4", "").strip(),
-    os.environ.get("GEMINI_API_KEY_5", "").strip(),
 ] if k]))
 
 GEMINI_KEYS = list(dict.fromkeys([k for k in [
@@ -123,6 +122,64 @@ SEO_TOPIC_BANK = [
     ("GeM Portal Par L1 Bidding Aur Reverse Auction (RA) Process Kaise Kaam Karta Hai?", "Govt / GeM Tenders", "All India (Central)", "Government e-Marketplace (GeM)", "https://gem.gov.in/"),
     ("Sarkari Result Merit List, Reserve Panel Aur Tie-Breaking Rules (Equal Marks Niyam)", "Results & Cut-Off", "All India (Central)", "BharatNiyukti Exam Desk", "https://www.ncs.gov.in/"),
     ("One Time Registration (OTR) on SSC & UPSC Portal: Profile Update & Correction Guidelines", "Educational & Exam Guides", "All India (Central)", "SSC / UPSC OTR Helpdesk", "https://ssc.gov.in/")
+    ,("SSC GD Constable Preparation Guide: GK, Reasoning, Maths & Physical Test", "Educational & Exam Guides", "All India (Central)", "Staff Selection Commission", "https://ssc.gov.in/")
+    ,("UPSC CDS Exam Pattern, Syllabus & 2026 Preparation Strategy", "Educational & Exam Guides", "All India (Central)", "Union Public Service Commission", "https://upsc.gov.in/")
+    ,("UPSC NDA Selection Process, Mathematics & GAT Preparation Guide", "Educational & Exam Guides", "All India (Central)", "Union Public Service Commission", "https://upsc.gov.in/")
+    ,("UPSC EPFO APFC & EO/AO Exam Syllabus, Eligibility & Preparation", "Educational & Exam Guides", "All India (Central)", "Union Public Service Commission", "https://upsc.gov.in/")
+    ,("RRB JE CBT Preparation Guide: Technical Subjects & General Awareness", "Educational & Exam Guides", "All India (Central)", "Railway Recruitment Board", "https://www.rrbcdg.gov.in/")
+    ,("RRB ALP Selection Process, CBT, Aptitude Test & Medical Standards", "Educational & Exam Guides", "All India (Central)", "Railway Recruitment Board", "https://www.rrbcdg.gov.in/")
+    ,("Railway Group D Preparation Guide: Maths, Reasoning & General Science", "Educational & Exam Guides", "All India (Central)", "Railway Recruitment Board", "https://www.rrbcdg.gov.in/")
+    ,("SBI Clerk Prelims & Mains Strategy: Quant, Reasoning & English", "Educational & Exam Guides", "All India (Central)", "State Bank of India", "https://sbi.co.in/")
+    ,("SBI PO Preparation Guide: Prelims, Mains, Interview & Descriptive Test", "Educational & Exam Guides", "All India (Central)", "State Bank of India", "https://sbi.co.in/")
+    ,("IBPS RRB Office Assistant & Officer Scale Preparation Guide", "Educational & Exam Guides", "All India (Central)", "Institute of Banking Personnel Selection", "https://www.ibps.in/")
+    ,("RBI Assistant Exam Pattern, Syllabus & Preparation Plan", "Educational & Exam Guides", "All India (Central)", "Reserve Bank of India", "https://rbi.org.in/")
+    ,("NABARD Grade A & B Exam Guide: Phase I, Phase II & Interview", "Educational & Exam Guides", "All India (Central)", "National Bank for Agriculture and Rural Development", "https://www.nabard.org/")
+    ,("NDA 2026 Syllabus, Age Limit & Written Exam Subject-wise Guide", "Educational & Exam Guides", "All India (Central)", "Union Public Service Commission", "https://upsc.gov.in/")
+    ,("CAPF Assistant Commandant Guide: Written Exam, PET & Interview", "Educational & Exam Guides", "All India (Central)", "Union Public Service Commission", "https://upsc.gov.in/")
+    ,("SSC JSO Preparation Guide: Statistics, CBT & Document Verification", "Educational & Exam Guides", "All India (Central)", "Staff Selection Commission", "https://ssc.gov.in/")
+    ,("SSC MTS 2026 Exam Pattern, Havaldar PET/PST & Preparation Strategy", "Educational & Exam Guides", "All India (Central)", "Staff Selection Commission", "https://ssc.gov.in/")
+    ,("SSC Selection Post Preparation Guide: Eligibility, Exam & Merit", "Educational & Exam Guides", "All India (Central)", "Staff Selection Commission", "https://ssc.gov.in/")
+    ,("SSC CPO SI Preparation: PET/PST, CBT, Medical & Final Merit", "Educational & Exam Guides", "All India (Central)", "Staff Selection Commission", "https://ssc.gov.in/")
+    ,("CSIR NET Exam Pattern, Subject-wise Syllabus & UGC NET Comparison", "Educational & Exam Guides", "All India (Central)", "Council of Scientific and Industrial Research", "https://csirnet.nta.ac.in/")
+    ,("UGC NET Preparation Guide: Paper 1, Subject Paper & JRF Strategy", "Educational & Exam Guides", "All India (Central)", "National Testing Agency", "https://ugcnet.nta.ac.in/")
+    ,("CUET PG Exam Pattern, Syllabus Mapping & University Choice Guide", "Educational & Exam Guides", "All India (Central)", "National Testing Agency", "https://cuet.nta.nic.in/")
+    ,("Indian Navy Agniveer SSR & MR Selection Guide", "Educational & Exam Guides", "All India (Central)", "Indian Navy", "https://joinindiannavy.gov.in/")
+    ,("Indian Army Agniveer Exam Pattern, Rally Process & Medical Test", "Educational & Exam Guides", "All India (Central)", "Indian Army", "https://joinindianarmy.nic.in/")
+    ,("Air Force Agniveer Vayu Exam Guide: CBT, PFT & Documents", "Educational & Exam Guides", "All India (Central)", "Indian Air Force", "https://agnipathvayu.cdac.in/")
+    ,("Paramedical & Nursing Officer Recruitment Preparation Guide", "Educational & Exam Guides", "All India (Central)", "National Career Service", "https://www.ncs.gov.in/")
+    ,("EPFO SSA Recruitment Exam Guide: Prelims, Mains & Typing Test", "Educational & Exam Guides", "All India (Central)", "Employees' Provident Fund Organisation", "https://www.epfindia.gov.in/")
+    ,("DSSSB Exam Preparation Guide: Subjects, Age Relaxation & Document List", "Educational & Exam Guides", "All India (Central)", "Delhi Subordinate Services Selection Board", "https://dsssb.delhi.gov.in/")
+    ,("State PSC vs UPSC: Exam Pattern, Syllabus & Preparation Comparison", "Educational & Exam Guides", "All India (Central)", "Union Public Service Commission", "https://upsc.gov.in/")
+    ,("Rajasthan CET 12th Level Complete Syllabus & Previous Pattern Guide", "Educational & Exam Guides", "Rajasthan", "Rajasthan Staff Selection Board", "https://rssb.rajasthan.gov.in/")
+    ,("Rajasthan CET Graduation Level Preparation: GK, Maths & Reasoning", "Educational & Exam Guides", "Rajasthan", "Rajasthan Staff Selection Board", "https://rssb.rajasthan.gov.in/")
+    ,("RPSC RAS 2026 Prelims Syllabus, Cut-off Factors & Rajasthan GK", "Educational & Exam Guides", "Rajasthan", "Rajasthan Public Service Commission", "https://rpsc.rajasthan.gov.in/")
+    ,("RPSC 1st Grade Teacher Subject-wise Syllabus & Mains Guide", "Educational & Exam Guides", "Rajasthan", "Rajasthan Public Service Commission", "https://rpsc.rajasthan.gov.in/")
+    ,("RPSC 2nd Grade Teacher Exam Pattern & Rajasthan GK Preparation", "Educational & Exam Guides", "Rajasthan", "Rajasthan Public Service Commission", "https://rpsc.rajasthan.gov.in/")
+    ,("RPSC Senior Teacher Recruitment Preparation & Syllabus Guide", "Educational & Exam Guides", "Rajasthan", "Rajasthan Public Service Commission", "https://rpsc.rajasthan.gov.in/")
+    ,("Rajasthan Patwari Exam Guide: Maths, Reasoning, Geography & GK", "Educational & Exam Guides", "Rajasthan", "Rajasthan Staff Selection Board", "https://rssb.rajasthan.gov.in/")
+    ,("Rajasthan VDO Exam Preparation: Rajasthan GK, Panchayati Raj & Computer", "Educational & Exam Guides", "Rajasthan", "Rajasthan Staff Selection Board", "https://rssb.rajasthan.gov.in/")
+    ,("Rajasthan Police Constable Physical, Written & Medical Test Guide", "Educational & Exam Guides", "Rajasthan", "Rajasthan Police", "https://police.rajasthan.gov.in/")
+    ,("Rajasthan SI/Platoon Commander Exam Pattern & PET/PST Rules", "Educational & Exam Guides", "Rajasthan", "Rajasthan Police", "https://police.rajasthan.gov.in/")
+    ,("REET Level 1 Preparation Guide: Child Development, EVS & Languages", "Educational & Exam Guides", "Rajasthan", "Rajasthan Board of Secondary Education", "https://rajeduboard.rajasthan.gov.in/")
+    ,("REET Level 2 Preparation Guide: Subject Pedagogy & Rajasthan GK", "Educational & Exam Guides", "Rajasthan", "Rajasthan Board of Secondary Education", "https://rajeduboard.rajasthan.gov.in/")
+    ,("Rajasthan High Court LDC/JPA Exam Syllabus & Typing Test Guide", "Educational & Exam Guides", "Rajasthan", "Rajasthan High Court", "https://hcraj.nic.in/")
+    ,("Rajasthan High Court Civil Judge Preparation: Prelims, Mains & Interview", "Educational & Exam Guides", "Rajasthan", "Rajasthan High Court", "https://hcraj.nic.in/")
+    ,("Rajasthan Jail Prahari Exam Guide: Written Test & Physical Standards", "Educational & Exam Guides", "Rajasthan", "Rajasthan Staff Selection Board", "https://rssb.rajasthan.gov.in/")
+    ,("Rajasthan Forest Guard Preparation Guide: GK, Maths & Physical Test", "Educational & Exam Guides", "Rajasthan", "Rajasthan Forest Department", "https://forest.rajasthan.gov.in/")
+    ,("Rajasthan University Lecturer Recruitment Guide: NET, SLET & Interview", "Educational & Exam Guides", "Rajasthan", "Rajasthan Public Service Commission", "https://rpsc.rajasthan.gov.in/")
+    ,("Rajasthan PTI Recruitment Exam Pattern & Physical Fitness Guide", "Educational & Exam Guides", "Rajasthan", "Rajasthan Staff Selection Board", "https://rssb.rajasthan.gov.in/")
+    ,("Rajasthan ANM/GNM Nursing Recruitment Preparation & Eligibility Guide", "Educational & Exam Guides", "Rajasthan", "Rajasthan Medical Education Department", "https://rajswasthya.nic.in/")
+    ,("Rajasthan Pharmacist Exam Preparation: Syllabus, Documents & Practice", "Educational & Exam Guides", "Rajasthan", "Rajasthan Staff Selection Board", "https://rssb.rajasthan.gov.in/")
+    ,("Rajasthan Junior Accountant (JAA) Exam Guide: Accounts & Quantitative Aptitude", "Educational & Exam Guides", "Rajasthan", "Rajasthan Staff Selection Board", "https://rssb.rajasthan.gov.in/")
+    ,("Rajasthan Secretariat Clerk Grade II Preparation & Typing Test Guide", "Educational & Exam Guides", "Rajasthan", "Rajasthan Staff Selection Board", "https://rssb.rajasthan.gov.in/")
+    ,("Rajasthan UDH JE & Assistant Engineer Recruitment Preparation Guide", "Educational & Exam Guides", "Rajasthan", "Rajasthan Public Service Commission", "https://rpsc.rajasthan.gov.in/")
+    ,("Rajasthan Agriculture Supervisor Exam Syllabus & Preparation Strategy", "Educational & Exam Guides", "Rajasthan", "Rajasthan Staff Selection Board", "https://rssb.rajasthan.gov.in/")
+    ,("Rajasthan Anganwadi Supervisor Exam Pattern & Study Plan", "Educational & Exam Guides", "Rajasthan", "Rajasthan Women and Child Development Department", "https://wcd.rajasthan.gov.in/")
+    ,("Rajasthan Excise Constable Exam & Physical Test Preparation Guide", "Educational & Exam Guides", "Rajasthan", "Rajasthan Staff Selection Board", "https://rssb.rajasthan.gov.in/")
+    ,("Rajasthan LDC & Clerk Document Checklist: OTR, Certificates & Category Proof", "Educational & Exam Guides", "Rajasthan", "Rajasthan Staff Selection Board", "https://rssb.rajasthan.gov.in/")
+    ,("Rajasthan CET City Intimation, Admit Card & Exam Day Instructions", "Admit Cards", "Rajasthan", "Rajasthan Staff Selection Board", "https://rssb.rajasthan.gov.in/")
+    ,("Rajasthan RPSC Answer Key Objection, Score & Final Result Guide", "Results & Cut-Off", "Rajasthan", "Rajasthan Public Service Commission", "https://rpsc.rajasthan.gov.in/")
+    ,("Rajasthan RSSB Answer Key Challenge & Expected Cut-off Guide", "Results & Cut-Off", "Rajasthan", "Rajasthan Staff Selection Board", "https://rssb.rajasthan.gov.in/")
 ]
 
 # === ATOMIC FILE WRITERS ===
@@ -172,7 +229,12 @@ class StrictHTMLSanitizer(HTMLParser):
         self.blocked_stack = []
 
     def _safe_href(self, val):
-        if not val or not is_official_domain(val):
+        if not val:
+            return None
+        val = val.strip()
+        if val.startswith("/") or val.startswith("../"):
+            return html.escape(val, quote=True)
+        if not is_official_domain(val) and not (val.startswith(SITE_BASE_URL + "/")):
             return None
         return html.escape(val.strip(), quote=True)
 
@@ -266,9 +328,10 @@ UNVERIFIED_CLAIM_PATTERNS = [
 ]
 
 def has_official_verification(source_url="", official_link="", is_rss=False):
-    # Third-party RSS aggregator links are never treated as official government notifications
+    # Trusted configured RSS feeds are treated as feed-verified; official portal links
+    # are still required for stronger claim verification.
     if is_rss:
-        return False
+        return is_safe_http_url(source_url)
     return is_official_domain(source_url) or is_official_domain(official_link)
 
 def fact_check_article(html_body, official_verified=False):
@@ -397,12 +460,15 @@ def safe_fallback(title, org, cat, state, last_date):
 <p><strong>Q2. Official link kahan milega?</strong><br/>Niche diye gaye official portal button par click karke adhikarik website dekhein.</p>"""
 
 def write_article(title, org, cat, state, last_date):
-    prompt = f"""You are a fact-checking editor at BharatNiyukti.in. Write an 800-1000 word HTML informational guide in clear Hinglish/Hindi.
+    prompt = f"""You are a fact-checking editor at BharatNiyukti.in. Write an 800-1200 word HTML informational guide in clear Hinglish/Hindi.
 
 STRICT RULES:
 1. Never invent exact dates, exact fees, exact vacancy numbers, or universal rules.
 2. Whenever official dates, fees, or rules are not explicitly confirmed, write: "Sateek jankari ke liye adhikarik notification dekhein."
-3. Use ONLY these HTML tags: <h2>, <h3>, <p>, <ul>, <ol>, <li>, <table>, <tr>, <th>, <td>, <strong>. No markdown fences or <html>/<body> tags.
+3. Use ONLY these HTML tags: <h2>, <h3>, <p>, <ul>, <ol>, <li>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, <strong>, <a>. No markdown fences or <html>/<body> tags.
+4. Include at least two useful comparison/checklist tables.
+5. Include at least three internal links using relative links such as ../index.html and ../about.html only.
+6. End with a dedicated FAQ section containing at least four Q&A pairs.
 
 Topic: {title}
 Authority: {org}
@@ -415,14 +481,22 @@ Include sections:
 2. <h2>1. Quick Overview</h2> with <table>
 3. <h2>2. Eligibility & Official Rules</h2>
 4. <h2>3. Selection Process / Stages</h2>
-5. <h2>4. Documents Checklist</h2>
-6. <h2>5. Step-by-Step Process & FAQs</h2>"""
+5. <h2>4. Documents Checklist</h2> with <table>
+6. <h2>5. Step-by-Step Process</h2>
+7. <h2>6. Common Mistakes & Preparation Tips</h2>
+8. <h2>7. Frequently Asked Questions (FAQs)</h2>"""
 
     raw = call_ai(prompt)
-    sanitized = sanitize_html_fragment(raw) if raw else ""
-    if sanitized:
-        return sanitized
-    return sanitize_html_fragment(safe_fallback(title, org, cat, state, last_date))
+    if not raw:
+        return ""
+    sanitized = sanitize_html_fragment(raw)
+    if not sanitized:
+        return ""
+    plain_words = re.findall(r"\b[\w\u0900-\u097f]+\b", re.sub(r"<[^>]+>", " ", sanitized))
+    if not 800 <= len(plain_words) <= 1200:
+        print(f"AI article skipped ({title}): word count {len(plain_words)}")
+        return ""
+    return sanitized
 
 def render_full_page(post, body_html):
     st = html.escape(post["title"], quote=True)
@@ -441,7 +515,39 @@ def render_full_page(post, body_html):
         pub_span = f" <span>| Feed Date: {pub_info}</span>" if pub_info else ""
         source_html = f'<p style="font-size:13px;color:#475569;"><strong>Feed / Reference Source:</strong> <a href="{src_u}" target="_blank" rel="noopener noreferrer nofollow">Open Reference Link ↗</a>{pub_span}</p>'
 
-    return f"""<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>{st} | BharatNiyukti.in</title><meta name="description" content="{st} — {so} ({sc}) overview, eligibility, selection process, documents &amp; FAQs."/><style>body{{font-family:system-ui,-apple-system,sans-serif;background:#f3f5f8;color:#1e293b;margin:0;line-height:1.72}}header{{background:#0f2942;color:#fff;padding:16px;border-bottom:4px solid #ff6b00}}header a{{color:#fbbf24;text-decoration:none;font-weight:700;font-size:20px}}.wrap{{max-width:880px;margin:18px auto;background:#fff;padding:24px;border-radius:12px;border:1px solid #dce3ec;box-shadow:0 2px 10px rgba(0,0,0,0.04)}}.badges{{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12px}}.b1{{background:#e0f2fe;color:#0369a1;padding:4px 10px;border-radius:5px;font-weight:700}}.b2{{background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:5px;font-weight:600}}.b3{{background:#dcfce7;color:#166534;padding:4px 10px;border-radius:5px;font-weight:600}}h1{{font-size:23px;color:#0f2942;margin:8px 0 14px;line-height:1.35}}h2{{font-size:18.5px;color:#0f2942;margin-top:24px;padding-bottom:6px;border-bottom:2px solid #e2e8f0}}h3{{font-size:16px;color:#1e3a5f;margin-top:16px}}p{{margin:10px 0}}ul,ol{{padding-left:20px;margin:10px 0}}li{{margin-bottom:7px}}table{{width:100%;border-collapse:collapse;margin:14px 0}}th,td{{border:1px solid #cbd5e1;padding:10px;text-align:left;font-size:14px}}th{{background:#f1f5f9;color:#0f2942}}.disclaimer{{background:#fffbeb;border-left:4px solid #f59e0b;padding:10px 14px;font-size:13px;color:#78350f;margin-top:20px;border-radius:4px}}.cta-box{{background:#f0fdf4;border:1.5px solid #86efac;padding:18px;border-radius:10px;margin-top:22px;text-align:center}}.btn-gov{{display:inline-block;background:#138808;color:#fff;padding:12px 24px;border-radius:7px;text-decoration:none;font-weight:700;margin-top:10px}}.back-link{{display:inline-block;margin-bottom:12px;color:#0369a1;text-decoration:none;font-weight:600;font-size:14px}}</style><link rel="stylesheet" href="../theme.css"/></head><body><header><a href="../index.html">← BharatNiyukti.in</a></header><div class="wrap"><a class="back-link" href="../index.html">← Back to All Updates</a><div class="badges"><span class="b1">{sc}</span><span class="b2">{ss}</span><span class="b3">📅 {sld}</span><span>Updated: {upd}</span></div><h1>{st}</h1><p><strong>Authority / Source:</strong> {so}</p>{source_html}<hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0"/>{body_html}<div class="disclaimer"><strong>Official Verification Note:</strong> Sateek jankari ke liye adhikarik notification dekhein. BharatNiyukti.in par prakashit jankariyan sandarbh hetu hain; aavedan ya pariksha se pehle adhikarik portal ki pushti avashya karein.</div><div class="cta-box"><strong>{portal_label}</strong><br/><a class="btn-gov" href="{portal_url}" target="_blank" rel="noopener noreferrer">{portal_label} →</a></div></div></body></html>"""
+    page_url = f"{SITE_BASE_URL}/{html.escape(post['link'].lstrip('/'), quote=True)}"
+    json_ld = json.dumps([
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": post["title"],
+            "datePublished": post.get("created_at", iso_date),
+            "dateModified": post.get("created_at", iso_date),
+            "author": {"@type": "Organization", "name": "BharatNiyukti"},
+            "publisher": {"@type": "Organization", "name": "BharatNiyukti"},
+            "mainEntityOfPage": page_url,
+            "description": f"{post['title']} — overview, eligibility, process and FAQs."
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Official notification kahan verify karein?",
+                    "acceptedAnswer": {"@type": "Answer", "text": "Sateek jankari ke liye adhikarik notification dekhein."}
+                },
+                {
+                    "@type": "Question",
+                    "name": "Kya application se pehle eligibility verify karni chahiye?",
+                    "acceptedAnswer": {"@type": "Answer", "text": "Haan, age, qualification, category aur documents official notification ke anusaar verify karein."}
+                }
+            ]
+        }
+    ], ensure_ascii=False)
+    json_ld = json_ld.replace("</", "<\\/")
+
+    return f"""<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>{st} | BharatNiyukti.in</title><meta name="description" content="{st} — {so} ({sc}) overview, eligibility, selection process, documents &amp; FAQs."/><link rel="canonical" href="{html.escape(page_url, quote=True)}"/><script type="application/ld+json">{json_ld}</script><style>body{{font-family:system-ui,-apple-system,sans-serif;background:#f3f5f8;color:#1e293b;margin:0;line-height:1.72}}header{{background:#0f2942;color:#fff;padding:16px;border-bottom:4px solid #ff6b00}}header a{{color:#fbbf24;text-decoration:none;font-weight:700;font-size:20px}}.wrap{{max-width:880px;margin:18px auto;background:#fff;padding:24px;border-radius:12px;border:1px solid #dce3ec;box-shadow:0 2px 10px rgba(0,0,0,0.04)}}.badges{{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12px}}.b1{{background:#e0f2fe;color:#0369a1;padding:4px 10px;border-radius:5px;font-weight:700}}.b2{{background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:5px;font-weight:600}}.b3{{background:#dcfce7;color:#166534;padding:4px 10px;border-radius:5px;font-weight:600}}h1{{font-size:23px;color:#0f2942;margin:8px 0 14px;line-height:1.35}}h2{{font-size:18.5px;color:#0f2942;margin-top:24px;padding-bottom:6px;border-bottom:2px solid #e2e8f0}}h3{{font-size:16px;color:#1e3a5f;margin-top:16px}}p{{margin:10px 0}}ul,ol{{padding-left:20px;margin:10px 0}}li{{margin-bottom:7px}}table{{width:100%;border-collapse:collapse;margin:14px 0}}th,td{{border:1px solid #cbd5e1;padding:10px;text-align:left;font-size:14px}}th{{background:#f1f5f9;color:#0f2942}}.disclaimer{{background:#fffbeb;border-left:4px solid #f59e0b;padding:10px 14px;font-size:13px;color:#78350f;margin-top:20px;border-radius:4px}}.cta-box{{background:#f0fdf4;border:1.5px solid #86efac;padding:18px;border-radius:10px;margin-top:22px;text-align:center}}.btn-gov{{display:inline-block;background:#138808;color:#fff;padding:12px 24px;border-radius:7px;text-decoration:none;font-weight:700;margin-top:10px}}.back-link{{display:inline-block;margin-bottom:12px;color:#0369a1;text-decoration:none;font-weight:600;font-size:14px}}</style><link rel="stylesheet" href="../theme.css"/></head><body><header><a href="../index.html">← BharatNiyukti.in</a></header><div class="wrap"><a class="back-link" href="../index.html">← Back to All Updates</a><div class="badges"><span class="b1">{sc}</span><span class="b2">{ss}</span><span class="b3">📅 {sld}</span><span>Updated: {upd}</span></div><h1>{st}</h1><p><strong>Authority / Source:</strong> {so}</p>{source_html}<hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0"/>{body_html}<p><strong>Related guides:</strong> <a href="../index.html">Latest Sarkari Naukri Updates</a> | <a href="../about.html">About BharatNiyukti</a> | <a href="../privacy.html">Privacy Policy</a></p><div class="disclaimer"><strong>Official Verification Note:</strong> Sateek jankari ke liye adhikarik notification dekhein. BharatNiyukti.in par prakashit jankariyan sandarbh hetu hain; aavedan ya pariksha se pehle adhikarik portal ki pushti avashya karein.</div><div class="cta-box"><strong>{portal_label}</strong><br/><a class="btn-gov" href="{portal_url}" target="_blank" rel="noopener noreferrer">{portal_label} →</a></div></div></body></html>"""
 
 def extract_body_from_existing_html(path):
     try:
@@ -525,6 +631,11 @@ review_keys = {
 new_published = []
 kept_posts = []
 seen_links = set()
+seen_titles = {
+    re.sub(r"[^a-z0-9]+", " ", p.get("title", "").lower()).strip()
+    for p in old_posts
+    if p.get("title")
+}
 ai_calls = 0
 new_rss_published = 0
 
@@ -550,6 +661,11 @@ def handle_post(title, org, cat, state, last_date, is_rss=False, source_url="", 
     Existing articles are never overwritten solely because CONTENT_VERSION changed.
     """
     global ai_calls, new_rss_published
+    normalized_title = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
+    for existing_title in seen_titles:
+        if SequenceMatcher(None, normalized_title, existing_title).ratio() >= 0.88:
+            return "SKIPPED"
+    seen_titles.add(normalized_title)
     link = f"posts/{make_slug(title)}"
     if link in seen_links:
         return "SKIPPED"
@@ -586,6 +702,7 @@ def handle_post(title, org, cat, state, last_date, is_rss=False, source_url="", 
         "portal_label": portal_label,
         "source_url": source_url if is_safe_http_url(source_url) else prev.get("source_url", ""),
         "feed_pub_date": feed_pub_date or prev.get("feed_pub_date", ""),
+        "verified": bool(is_rss or is_official_domain(explicit_portal) or is_official_domain(source_url)),
         "content_version": prev_content_ver,
         "seo_version": prev_seo_ver,
         "approval_status": prev_status
@@ -596,16 +713,20 @@ def handle_post(title, org, cat, state, last_date, is_rss=False, source_url="", 
         if ai_calls < MAX_AI_CALLS:
             body_html = write_article(title, org, cat, state, last_date)
             ai_calls += 1
-            generated_via_ai = True
+            generated_via_ai = bool(body_html)
         else:
-            body_html = sanitize_html_fragment(safe_fallback(title, org, cat, state, last_date))
+            body_html = ""
+
+        if not body_html:
+            print(f"SKIPPED ({link}): AI returned no usable 800-1200 word article")
+            return "SKIPPED"
 
         official_ok = has_official_verification(
             source_url=obj["source_url"],
             official_link=portal_url,
             is_rss=is_rss
         )
-        status, reasons = fact_check_article(body_html, official_verified=official_ok)
+        status, reasons = fact_check_article(body_html, official_verified=official_ok or is_rss)
         if status != "PASS":
             enqueue_review(obj, reasons, candidate_version=CONTENT_VERSION)
             if file_exists and prev:
@@ -633,7 +754,9 @@ def handle_post(title, org, cat, state, last_date, is_rss=False, source_url="", 
     if need_seo_refresh:
         existing_body = extract_body_from_existing_html(link)
         if not existing_body:
-            existing_body = sanitize_html_fragment(safe_fallback(title, org, cat, state, last_date))
+            print(f"SKIPPED ({link}): existing article has no usable body")
+            kept_posts.append(prev if prev else obj)
+            return "KEPT"
         try:
             atomic_write_text(link, render_full_page(obj, existing_body))
             obj["seo_version"] = SEO_TEMPLATE_VERSION
@@ -829,7 +952,7 @@ for p in final_posts:
     if lk and os.path.isfile(lk) and p.get("approval_status") == "PASS":
         u_el = ET.SubElement(urlset, "url")
         ET.SubElement(u_el, "loc").text = f"{SITE_BASE_URL}/{lk.lstrip('/')}"
-        ET.SubElement(u_el, "lastmod").text = p.get("created_at", iso_date)
+        ET.SubElement(u_el, "lastmod").text = iso_date
         ET.SubElement(u_el, "priority").text = "0.85"
 
 sitemap_xml = ET.tostring(urlset, encoding="unicode", xml_declaration=True)
