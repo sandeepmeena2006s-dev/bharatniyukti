@@ -1,0 +1,5 @@
+Contact: https://bharatniyukti.in/contact.html
+Expires: 2027-12-13T00:00:00.000Z
+Preferred-Languages: en, hi
+Canonical: https://bharatniyukti.in/.well-known/security.txt
+Policy: https://bharatniyukti.in/contact.html
