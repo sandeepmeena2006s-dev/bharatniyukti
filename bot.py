@@ -119,6 +119,7 @@ os.makedirs("data", exist_ok=True)
 FEEDS = [
     ("Latest Govt Jobs", "All India (Central)", "https://www.freejobalert.com/feed/"),
     ("Latest Govt Jobs", "Rajasthan", "https://www.freejobalert.com/rajasthan-government-jobs/feed/"),
+    ("Latest Govt Jobs", "All India (Central)", "https://news.google.com/rss/search?q=Sarkari+Naukri+recruitment+India&hl=en-IN&gl=IN&ceid=IN:en"),
     ("Results & Cut-Off", "All India (Central)", "https://www.freejobalert.com/exam-results/feed/"),
     ("Admit Cards", "All India (Central)", "https://www.freejobalert.com/admit-card/feed/"),
     ("Educational & Exam Guides", "All India (Central)", "https://www.jagranjosh.com/rss/josh/articles.xml")
@@ -687,7 +688,7 @@ def extract_body_from_existing_html(path):
 def parse_feed_entries(xml_bytes, limit=15):
     root = ET.fromstring(xml_bytes)
     entries = []
-    for item in root.findall(".//{*}item")[:limit]:
+    for item in root.findall(".//{*}item"):
         title_el = item.find("{*}title")
         link_el = item.find("{*}link")
         guid_el = item.find("{*}guid")
@@ -700,7 +701,7 @@ def parse_feed_entries(xml_bytes, limit=15):
             entries.append({"title": title, "link": link, "guid": guid, "pub_date": pub_date})
 
     if not entries:
-        for entry in root.findall(".//{*}entry")[:limit]:
+        for entry in root.findall(".//{*}entry"):
             t_el = entry.find("{*}title")
             id_el = entry.find("{*}id")
             u_el = entry.find("{*}updated")
@@ -720,19 +721,33 @@ def parse_feed_entries(xml_bytes, limit=15):
             pub_date = clean_text(u_el.text if u_el is not None else "")
             if title:
                 entries.append({"title": title, "link": link, "guid": guid, "pub_date": pub_date})
-    return entries
+    entries.sort(
+        key=lambda entry: parse_feed_datetime(entry["pub_date"]) or datetime.min.replace(tzinfo=timezone.utc),
+        reverse=True,
+    )
+    return entries[:limit]
+
+def parse_feed_datetime(pub_date):
+    value = clean_text(pub_date)
+    if not value:
+        return None
+    try:
+        parsed = parsedate_to_datetime(value)
+    except (TypeError, ValueError, OverflowError):
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except (TypeError, ValueError, OverflowError):
+            return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
 
 def trend_freshness_score(pub_date):
-    if not pub_date:
+    published = parse_feed_datetime(pub_date)
+    if not published:
         return 20
-    try:
-        published = parsedate_to_datetime(pub_date)
-        if published.tzinfo is None:
-            published = published.replace(tzinfo=timezone.utc)
-        age_hours = max(0, (datetime.now(timezone.utc) - published.astimezone(timezone.utc)).total_seconds() / 3600)
-        return max(0, 100 - min(age_hours, 100) * 2)
-    except (TypeError, ValueError, OverflowError):
-        return 20
+    age_hours = max(0, (datetime.now(timezone.utc) - published).total_seconds() / 3600)
+    return max(0, 100 - min(age_hours, 100) * 2)
 
 def classify_trend_topic(title):
     text = title.lower()
@@ -911,11 +926,17 @@ def handle_post(title, org, cat, state, last_date, is_rss=False, source_url="", 
 
     if need_new_content:
         generated_via_ai = False
-        if ai_calls < MAX_AI_CALLS:
+        if ai_calls < MAX_AI_CALLS and (
+            not is_rss or MAX_AI_CALLS - ai_calls >= ARTICLE_SECTION_COUNT * 2
+        ):
             body_html = write_article(title, org, cat, state, last_date)
             generated_via_ai = bool(body_html)
         else:
             body_html = ""
+
+        if not body_html and is_rss:
+            body_html = safe_fallback(title, org, cat, state, last_date)
+            print(f"Using verified-source summary for RSS item ({link})")
 
         if not body_html:
             print(f"SKIPPED ({link}): AI returned no usable 800-1200 word article")
@@ -1067,12 +1088,21 @@ for cat, state, feed_url in FEEDS:
                 continue
 
             tl = title.lower()
+            has_recruitment_intent = any(
+                term in tl for term in (
+                    "recruitment", "vacancy", "vacancies", "bharti", "job", "jobs",
+                    "naukri", "apply online", "walkin", "walk-in",
+                )
+            )
+            has_guide_intent = any(
+                term in tl for term in ("syllabus", "preparation", "study", "scholarship", "board", "cbse", "exam pattern")
+            )
             c = (
                 "Results & Cut-Off" if any(k in tl for k in ["result", "merit list", "score card", "answer key", "cut off"]) else
                 "Admit Cards" if any(k in tl for k in ["admit card", "hall ticket", "call letter", "exam date"]) else
                 "Apprentice & NCS Jobs" if any(k in tl for k in ["apprentice", "iti ", "ncs"]) else
                 "Govt / GeM Tenders" if any(k in tl for k in ["tender", "nit ", "bid", "gem", "eprocure", "cppp"]) else
-                "Educational & Exam Guides" if any(k in tl for k in ["syllabus", "preparation", "study", "scholarship", "board", "cbse", "exam pattern"]) else cat
+                "Educational & Exam Guides" if has_guide_intent and not has_recruitment_intent else cat
             )
             st = "Rajasthan" if any(k in tl for k in ["rajasthan", "rpsc", "rssb", "jaipur", "reet"]) else state
             org = re.split(r"Recruitment|Result|Admit Card|:", title, maxsplit=1)[0].strip()[:48] or "Official Authority"
@@ -1142,7 +1172,17 @@ for fn in sorted(os.listdir("posts")):
             "approval_status": "ARCHIVED_UNVERIFIED"
         })
 
-final_posts = new_published + kept_posts
+def post_sort_date(post):
+    value = post.get("created_at") or post.get("date", "")
+    try:
+        return datetime.fromisoformat(value).replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        try:
+            return datetime.strptime(value, "%d %b %Y").replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            return datetime.min.replace(tzinfo=timezone.utc)
+
+final_posts = sorted(new_published + kept_posts, key=post_sort_date, reverse=True)
 
 atomic_write_json("data/posts.json", {
     "last_updated": sync_time,
