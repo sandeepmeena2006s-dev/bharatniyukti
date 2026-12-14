@@ -53,14 +53,28 @@ let ALL_POSTS = [];
 
     function renderItem(p, idx) {
       const isNew = idx < 3 ? '<span class="tag-new">NEW</span>' : '';
+      const lastDate = p.last_date && !/^(reference guide|check official notice|archived|exam & career guide)$/i.test(p.last_date)
+        ? `Last Date: ${p.last_date}`
+        : `Post Date: ${p.date || ''}`;
       return `<li>
         <a href="${escapeHtml(safePostLink(p.link))}">${escapeHtml(p.title)}</a>
         <div class="meta-row">
           ${isNew}
           <span class="tag-st">${escapeHtml(p.state || 'All India')}</span>
-          <span>📅 ${escapeHtml(p.date || '')}</span>
+          <span>${escapeHtml(lastDate)}</span>
         </div>
       </li>`;
+    }
+
+    function renderQuickVacancies(items) {
+      const container = document.getElementById('quickVacancies');
+      const vacancies = items.filter(isJob).slice(0, 4);
+      container.innerHTML = vacancies.length
+        ? vacancies.map(post => `<a class="quick-vacancy" href="${escapeHtml(safePostLink(post.link))}">
+            ${escapeHtml(post.title)}
+            <small>${escapeHtml(post.state || 'All India')} · ${escapeHtml(post.date || 'Latest')}</small>
+          </a>`).join('')
+        : '<a class="quick-vacancy" href="index.html" data-action="jobs">Browse all government jobs</a>';
     }
 
     function fillBox(listId, cntId, items) {
@@ -144,7 +158,10 @@ let ALL_POSTS = [];
     fetch('data/posts.json?v=' + Date.now())
       .then(r => r.json())
       .then(data => {
-        ALL_POSTS = data.posts || [];
+        ALL_POSTS = (data.posts || []).slice().sort((a, b) =>
+          Date.parse(b.created_at || b.date || '') - Date.parse(a.created_at || a.date || '')
+        );
+        renderQuickVacancies(ALL_POSTS);
         if (ALL_POSTS.length) {
           const top = ALL_POSTS[0];
           document.getElementById('tickerBar').innerHTML = `🔥 Latest: <a href="${escapeHtml(safePostLink(top.link))}">${escapeHtml(top.title)}</a> &nbsp;|&nbsp; ⏱️ Updated: ${escapeHtml(data.last_updated || 'Today')}`;
