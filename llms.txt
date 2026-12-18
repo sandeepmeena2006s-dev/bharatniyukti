@@ -1,0 +1,7 @@
+# BharatNiyukti
+> Hindi/English portal for Indian government job (sarkari naukri) notifications, admit cards, results, answer keys and exam guides, sourced from official websites and updated hourly.
+
+## Key pages
+- https://bharatniyukti.pages.dev/: Latest updates
+- https://bharatniyukti.pages.dev/sitemap.xml: All posts
+- https://bharatniyukti.pages.dev/about: About
