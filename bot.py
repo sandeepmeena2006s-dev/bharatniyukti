@@ -31,7 +31,7 @@ UNIRAJ_SLUG = "posts/uniraj-semester-exam-pass-fail-promotion-guide.html"
 
 ALLOWED_SITE_HOSTS = {
     h.strip().lower()
-    for h in os.environ.get("ALLOWED_SITE_HOSTS", "bharatniyukti.in").split(",")
+    for h in os.environ.get("ALLOWED_SITE_HOSTS", "bharatniyukti.pages.dev,bharatniyukti.in").split(",")
     if h.strip()
 }
 
@@ -54,7 +54,7 @@ def validate_site_url(url):
         raise ValueError(f"Invalid SITE_BASE_URL: {url}")
     return f"https://{host}"
 
-SITE_BASE_URL = validate_site_url(os.environ.get("SITE_BASE_URL", "https://bharatniyukti.in"))
+SITE_BASE_URL = validate_site_url(os.environ.get("SITE_BASE_URL", "https://bharatniyukti.pages.dev"))
 
 # Curated allowlist of official / educational portals used by BharatNiyukti
 OFFICIAL_DOMAINS = (
@@ -599,7 +599,7 @@ def render_full_page(post, body_html):
         raise ValueError(f"Unsafe post path: {safe_link}")
     if not is_safe_http_url(post.get("official_link", "")):
         raise ValueError("Official portal must use HTTPS")
-    page_url = f"{SITE_BASE_URL}/{safe_link}"
+    page_url = f"{SITE_BASE_URL}/{safe_link[:-5] if safe_link.endswith('.html') else safe_link}"
     json_ld = json.dumps([
         {
             "@context": "https://schema.org",
@@ -778,7 +778,7 @@ def fetch_trending_topics(limit=12):
         try:
             request = urllib.request.Request(
                 feed_url,
-                headers={"User-Agent": "BharatNiyuktiBot/1.0 (+https://bharatniyukti.in)"},
+                headers={"User-Agent": "BharatNiyuktiBot/1.0 (+https://bharatniyukti.pages.dev)"},
             )
             with urllib.request.urlopen(request, timeout=12) as response:
                 entries = parse_feed_entries(response.read(), limit=10)
@@ -1213,7 +1213,7 @@ for p in final_posts:
     lk = p.get("link", "")
     if lk and os.path.isfile(lk) and p.get("approval_status") == "PASS":
         u_el = ET.SubElement(urlset, "url")
-        ET.SubElement(u_el, "loc").text = f"{SITE_BASE_URL}/{lk.lstrip('/')}"
+        ET.SubElement(u_el, "loc").text = f"{SITE_BASE_URL}/{re.sub(r'\.html$', '', lk.lstrip('/'))}"
         ET.SubElement(u_el, "lastmod").text = iso_date
         ET.SubElement(u_el, "priority").text = "0.85"
 
