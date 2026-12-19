@@ -547,7 +547,7 @@ def write_article(title, org, cat, state, last_date):
         ("hinglish", "Roman Hindi mixed naturally with English exam terminology"),
     ):
         for index, section in enumerate(ARTICLE_SECTIONS, start=1):
-            prompt = f"""Write section {index} of 8 of a substantial Indian competitive-exam article for BharatNiyukti.in.
+            prompt = f"""Write section {index} of 8 of a substantial Indian competitive-exam article for BharatNiyukti.
 
 Editorial voice: an experienced Indian exam mentor who has spent years explaining notifications to candidates, with the accuracy and restraint of a senior journalist. Sound direct, warm and specific; vary sentence length and structure. Give practical exam-hall advice and explain official rules in plain language. Avoid these filler phrases and words: {", ".join(FORBIDDEN_EDITORIAL_PHRASES)}. Do not use generic introductions or a conclusion that repeats the article.
 
@@ -646,7 +646,7 @@ def render_full_page(post, body_html):
 
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>{st} | BharatNiyukti.in</title><meta name="description" content="{st} — {so} ({sc}) overview, eligibility, selection process, documents &amp; FAQs."/>
+<title>{st} | BharatNiyukti</title><meta name="description" content="{st} — {so} ({sc}) overview, eligibility, selection process, documents &amp; FAQs."/>
 <link rel="canonical" href="{html.escape(page_url, quote=True)}"/><script type="application/ld+json">{json_ld}</script>
 <style>
 body{{font-family:system-ui,-apple-system,sans-serif;background:#f3f5f8;color:#1e293b;margin:0;line-height:1.72}}
@@ -657,11 +657,11 @@ header a{{color:#fbbf24;text-decoration:none;font-weight:700;font-size:20px}}
 .badges{{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12px}}.b1{{background:#e0f2fe;color:#0369a1;padding:4px 10px;border-radius:5px;font-weight:700}}.b2{{background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:5px;font-weight:600}}.b3{{background:#dcfce7;color:#166534;padding:4px 10px;border-radius:5px;font-weight:600}}
 h1{{font-size:23px;color:#0f2942;margin:8px 0 14px;line-height:1.35}}h2{{font-size:18.5px;color:#0f2942;margin-top:24px;padding-bottom:6px;border-bottom:2px solid #e2e8f0}}h3{{font-size:16px;color:#1e3a5f;margin-top:16px}}p{{margin:10px 0}}ul,ol{{padding-left:20px;margin:10px 0}}li{{margin-bottom:7px}}table{{width:100%;border-collapse:collapse;margin:14px 0}}th,td{{border:1px solid #cbd5e1;padding:10px;text-align:left;font-size:14px}}th{{background:#f1f5f9;color:#0f2942}}
 .disclaimer{{background:#fffbeb;border-left:4px solid #f59e0b;padding:10px 14px;font-size:13px;color:#78350f;margin-top:20px;border-radius:4px}}.cta-box{{background:#f0fdf4;border:1.5px solid #86efac;padding:18px;border-radius:10px;margin-top:22px;text-align:center}}.btn-gov{{display:inline-block;background:#138808;color:#fff;padding:12px 24px;border-radius:7px;text-decoration:none;font-weight:700;margin-top:10px}}.back-link{{display:inline-block;margin-bottom:12px;color:#0369a1;text-decoration:none;font-weight:600;font-size:14px}}[hidden]{{display:none!important}}
-</style></head><body><header><a href="../index.html">← BharatNiyukti.in</a>{language_nav}
+</style></head><body><header><a href="../index.html">← BharatNiyukti</a>{language_nav}
 </header><div class="wrap"><a class="back-link" href="../index.html">← Back to All Updates</a><div class="badges"><span class="b1">{sc}</span><span class="b2">{ss}</span><span class="b3">📅 {sld}</span><span>Updated: {upd}</span></div><h1>{st}</h1><p><strong>Authority / Source:</strong> {so}</p>{source_html}<hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0"/>
 {article_content}
 <p><strong>Related guides:</strong> <a href="../index.html">Latest Sarkari Naukri Updates</a> | <a href="../about.html">About BharatNiyukti</a> | <a href="../privacy.html">Privacy Policy</a></p>
-<div class="disclaimer"><strong>Official Verification Note:</strong> Sateek jankari ke liye adhikarik notification dekhein. BharatNiyukti.in par prakashit jankariyan sandarbh hetu hain; aavedan ya pariksha se pehle adhikarik portal ki pushti avashya karein.</div><div class="cta-box"><strong>{portal_label}</strong><br/><a class="btn-gov" href="{portal_url}" target="_blank" rel="noopener noreferrer">{portal_label} →</a></div></div>
+<div class="disclaimer"><strong>Official Verification Note:</strong> Sateek jankari ke liye adhikarik notification dekhein. BharatNiyukti par prakashit jankariyan sandarbh hetu hain; aavedan ya pariksha se pehle adhikarik portal ki pushti avashya karein.</div><div class="cta-box"><strong>{portal_label}</strong><br/><a class="btn-gov" href="{portal_url}" target="_blank" rel="noopener noreferrer">{portal_label} →</a></div></div>
 {language_script}</body></html>"""
 
 def extract_body_from_existing_html(path):
@@ -1213,7 +1213,8 @@ for p in final_posts:
     lk = p.get("link", "")
     if lk and os.path.isfile(lk) and p.get("approval_status") == "PASS":
         u_el = ET.SubElement(urlset, "url")
-        ET.SubElement(u_el, "loc").text = f"{SITE_BASE_URL}/{re.sub(r'\.html$', '', lk.lstrip('/'))}"
+        clean_path = re.sub(r"\.html$", "", lk.lstrip("/"))
+        ET.SubElement(u_el, "loc").text = f"{SITE_BASE_URL}/{clean_path}"
         ET.SubElement(u_el, "lastmod").text = iso_date
         ET.SubElement(u_el, "priority").text = "0.85"
 
